@@ -55,11 +55,20 @@ a{color:var(--amber);text-decoration:none}
 .order-items{margin:8px 0;font-size:13px;line-height:1.7}
 .order-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
 .status-select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;min-height:36px;font-family:inherit}
-.price-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.price-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap}
 .price-row:last-child{border-bottom:none}
-.price-name{font-size:14px;font-weight:600;flex:1}
-.price-input{width:120px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:6px 10px;text-align:center;font-size:14px;font-family:inherit;min-height:36px}
+.price-name{font-size:14px;font-weight:600;flex:1;min-width:120px}
+.price-input{width:104px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:6px 8px;text-align:center;font-size:14px;font-family:inherit;min-height:36px}
 .price-input.dirty{border-color:var(--amber);background:rgba(245,158,11,0.1)}
+.row-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--glass);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .15s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.del{border-color:rgba(220,38,38,0.35);color:#F87171}
+.icon-btn.edit{border-color:rgba(245,158,11,0.35);color:var(--amber)}
+.cat-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--glass);margin-bottom:8px}
+.cat-item input{flex:1;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--text);padding:6px 8px;font-family:inherit;font-size:14px}
+.cat-item input:focus{outline:none;border-color:var(--amber);background:rgba(255,255,255,0.05)}
+.toolbar-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .bulk-bar{display:flex;align-items:center;gap:8px;padding:10px 0;flex-wrap:wrap}
 .bulk-bar input[type="number"]{width:80px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px;text-align:center;font-family:inherit;font-size:14px;min-height:36px}
 .search-box{width:100%;background:var(--glass);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:14px;font-family:inherit;margin-bottom:10px;min-height:44px}
@@ -86,6 +95,22 @@ a{color:var(--amber);text-decoration:none}
 .badge-ship{background:rgba(16,185,129,0.15);color:var(--emerald)}
 .badge-cancel{background:rgba(239,68,68,0.1);color:#F87171}
 .price-toman{direction:ltr;text-align:center;display:inline-block}
+.quick-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.quick-chips::-webkit-scrollbar{display:none}
+.chip-btn{flex:0 0 auto;background:var(--glass);border:1px solid var(--border);border-radius:999px;color:var(--text);padding:6px 12px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all .15s}
+.chip-btn.up{border-color:rgba(16,185,129,0.4);color:#34D399}
+.chip-btn.down{border-color:rgba(239,68,68,0.4);color:#F87171}
+.chip-btn:active{transform:scale(.94)}
+.price-stepper{display:inline-flex;align-items:center;gap:4px}
+.step-btn{width:30px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.step-btn:active{transform:scale(.92)}
+.sticky-save{position:fixed;bottom:70px;left:12px;right:12px;max-width:616px;margin:0 auto;background:#111827;border:1px solid var(--amber);border-radius:14px;padding:10px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:150;box-shadow:0 8px 28px rgba(0,0,0,0.55)}
+.sticky-save.show{display:flex}
+.paste-area{width:100%;min-height:130px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;font-family:inherit;font-size:13px;line-height:1.8;resize:vertical}
+.paste-preview{max-height:220px;overflow-y:auto;margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:6px 10px;background:rgba(0,0,0,0.2)}
+.paste-preview-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.paste-preview-row:last-child{border-bottom:none}
+.pp-diff.up{color:#34D399}.pp-diff.down{color:#F87171}.pp-diff.new{color:var(--amber)}
 @media(min-width:640px){body{max-width:640px;margin:0 auto}.header{max-width:640px;left:50%;transform:translateX(-50%)}.bottom-nav{max-width:640px;left:50%;transform:translateX(-50%)}}
 </style>
 </head>
@@ -135,24 +160,39 @@ a{color:var(--amber);text-decoration:none}
 
 <!-- PRICES -->
 <section class="page" id="page-prices">
-  <input class="search-box" id="price-search" placeholder="🔍 جستجوی محصول..." oninput="filterPrices(this.value)">
-  <div class="pills" id="price-cats">
-    <span class="pill active" data-cat="همه">همه</span>
-    <span class="pill" data-cat="میلگرد">میلگرد</span>
-    <span class="pill" data-cat="تیرآهن">تیرآهن</span>
-    <span class="pill" data-cat="پروفیل">پروفیل</span>
-    <span class="pill" data-cat="نبشی">نبشی</span>
-    <span class="pill" data-cat="ناودانی">ناودانی</span>
-    <span class="pill" data-cat="ورق">ورق</span>
+  <button class="btn btn-emerald" style="width:100%;margin-bottom:8px;font-size:14px" onclick="openPasteModal()">📋 آپدیت سریع از متن (واتساپ / تلگرام / اکسل)</button>
+  <div class="toolbar-row">
+    <button class="btn btn-crimson btn-sm" style="flex:1" onclick="openProductModal(-1)">➕ افزودن محصول</button>
+    <button class="btn btn-outline btn-sm" style="flex:1" onclick="openCatModal()">🗂️ مدیریت دسته‌ها</button>
   </div>
-  <div class="bulk-bar">
-    <span style="font-size:13px;color:var(--text-dim)">تغییر گروهی (٪):</span>
-    <input type="number" id="bulk-pct" value="2" step="0.5">
-    <button class="btn btn-amber btn-sm" onclick="applyBulk()">اعمال</button>
+  <input class="search-box" id="price-search" placeholder="🔍 جستجوی محصول..." oninput="filterPrices(this.value)">
+  <div class="pills" id="price-cats"></div>
+  <div class="quick-chips" aria-label="تغییر سریع قیمت">
+    <button class="chip-btn down" onclick="applyQuickDelta(-500)">−۵۰۰ ت</button>
+    <button class="chip-btn down" onclick="applyQuickDelta(-200)">−۲۰۰ ت</button>
+    <button class="chip-btn up" onclick="applyQuickDelta(200)">+۲۰۰ ت</button>
+    <button class="chip-btn up" onclick="applyQuickDelta(500)">+۵۰۰ ت</button>
+    <button class="chip-btn down" onclick="applyQuickPct(-2)">−۲٪</button>
+    <button class="chip-btn up" onclick="applyQuickPct(2)">+۲٪</button>
+    <button class="chip-btn up" onclick="applyQuickPct(5)">+۵٪</button>
+  </div>
+  <div class="bulk-bar" style="padding-top:0">
+    <span style="font-size:12px;color:var(--text-dim)">درصد دلخواه:</span>
+    <input type="number" id="bulk-pct" value="2" step="0.5" inputmode="decimal">
+    <button class="btn btn-amber btn-sm" onclick="applyBulk()">اعمال روی این لیست</button>
   </div>
   <div class="card-glass" id="prices-list"></div>
   <button class="btn btn-emerald" style="width:100%;margin-top:12px;margin-bottom:20px" onclick="savePrices()">💾 ذخیره قیمت‌ها</button>
 </section>
+
+<!-- STICKY SAVE BAR -->
+<div class="sticky-save" id="sticky-save-bar">
+  <span style="font-size:13px;font-weight:600;color:var(--amber)" id="dirty-count-text">تغییرات ذخیره‌نشده</span>
+  <div style="display:flex;gap:6px">
+    <button class="btn btn-outline btn-sm" onclick="discardDirtyPrices()">لغو</button>
+    <button class="btn btn-emerald btn-sm" onclick="savePrices()">💾 ذخیره</button>
+  </div>
+</div>
 
 <!-- SETTINGS -->
 <section class="page" id="page-settings">
@@ -173,26 +213,6 @@ a{color:var(--amber);text-decoration:none}
   </div>
 </section>
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <div class="nav-tab active" data-tab="0">
-    <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v8h8V3h-8z"/></svg>
-    <span>داشبورد</span>
-  </div>
-  <div class="nav-tab" data-tab="1">
-    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg>
-    <span>سفارش‌ها</span>
-  </div>
-  <div class="nav-tab" data-tab="2">
-    <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
-    <span>قیمت روز</span>
-  </div>
-  <div class="nav-tab" data-tab="3">
-    <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22L21.27,14.56C21.38,14.36,21.33,14.1,21.14,13.96L19.14,12.94z M12,15.5c-1.93,0-3.5-1.57-3.5-3.5 s1.57-3.5,3.5-3.5s3.5,1.57,3.5,3.5S13.93,15.5,12,15.5z"/></svg>
-    <span>تنظیمات</span>
-  </div>
-
-
 <!-- ORDER MODAL -->
 <div class="modal-overlay" id="order-modal">
   <div class="modal-content">
@@ -206,6 +226,62 @@ a{color:var(--amber);text-decoration:none}
     <div style="display:flex;gap:8px;margin-top:16px">
       <button class="btn btn-crimson" style="flex:1" onclick="saveNewOrder()">ثبت سفارش</button>
       <button class="btn btn-outline" style="flex:1" onclick="closeOrderModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-content">
+    <h3 id="pm-title">➕ افزودن محصول جدید</h3>
+    <input type="hidden" id="pm-idx" value="-1">
+    <div class="form-group"><label>نام محصول</label><input id="pm-name" placeholder="مثلاً میلگرد ۱۸ ذوب‌آهن"></div>
+    <div class="form-group"><label>دسته‌بندی / زیرمجموعه</label><select id="pm-cat"></select></div>
+    <div class="form-group"><label>برند / کارخانه (اختیاری)</label><input id="pm-brand" placeholder="مثلاً ذوب‌آهن اصفهان"></div>
+    <div class="form-group"><label>واحد (اختیاری)</label><input id="pm-unit" placeholder="مثلاً کیلوگرم، شاخه، متر"></div>
+    <div class="form-group"><label>قیمت (تومان)</label><input id="pm-price" type="number" placeholder="مثلاً 29500"></div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn btn-emerald" style="flex:1" onclick="saveProductModal()">ذخیره</button>
+      <button class="btn btn-outline" style="flex:1" onclick="closeProductModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY MODAL -->
+<div class="modal-overlay" id="cat-modal">
+  <div class="modal-content">
+    <h3>🗂️ مدیریت دسته‌بندی‌ها و زیرمجموعه‌ها</h3>
+    <div class="form-group" style="display:flex;gap:8px;align-items:center">
+      <input id="new-cat-name" placeholder="نام دسته‌بندی جدید (مثلاً لوله)" style="flex:1">
+      <button class="btn btn-crimson btn-sm" onclick="addCategory()">افزودن</button>
+    </div>
+    <div id="cat-list-manage" style="margin-top:12px"></div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeCatModal()">بستن</button>
+    </div>
+  </div>
+</div>
+
+<!-- SMART BULK PASTE MODAL -->
+<div class="modal-overlay" id="paste-modal">
+  <div class="modal-content">
+    <h3>📋 آپدیت سریع از متن (واتساپ / تلگرام / اکسل)</h3>
+    <p style="font-size:12px;color:var(--text-dim);margin-bottom:8px;line-height:1.7">
+      لیست قیمت روز را اینجا پیست کنید؛ هر خط شامل <strong>نام محصول</strong> و <strong>قیمت</strong> (با فاصله، خط تیره، دونقطه یا Tab از اکسل). اعداد فارسی و کاما خودکار تبدیل می‌شوند.
+    </p>
+    <textarea class="paste-area" id="paste-input" oninput="previewBulkPaste()" placeholder="مثال:&#10;میلگرد ۱۴ ذوب‌آهن 29500&#10;میلگرد ۱۶ کویر: 28,900&#10;تیرآهن ۱۸ ذوب‌آهن - ۳۲۰۰۰"></textarea>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-top:10px;color:var(--text-dim)">
+      <input type="checkbox" id="paste-add-new" checked onchange="previewBulkPaste()" style="width:16px;height:16px;min-height:auto">
+      محصولات جدیدی که در لیست فعلی نیستند هم اضافه شوند
+    </label>
+    <div class="form-group" style="margin-top:8px;margin-bottom:4px">
+      <label>دسته پیش‌فرض برای محصولات جدید:</label>
+      <select id="paste-default-cat"></select>
+    </div>
+    <div id="paste-preview" class="paste-preview" style="display:none"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-emerald" style="flex:1" id="paste-apply-btn" onclick="applyBulkPaste()" disabled>✅ اعمال تغییرات</button>
+      <button class="btn btn-outline" style="flex:1" onclick="closePasteModal()">انصراف</button>
     </div>
   </div>
 </div>
@@ -289,9 +365,14 @@ var defaultOrders=[
 function loadData(key,def){try{var d=JSON.parse(localStorage.getItem(key));return d||def}catch(e){return def}}
 function saveData(key,val){localStorage.setItem(key,JSON.stringify(val))}
 
+var LS_CATS='zagros_categories';
+var defaultCategories=['میلگرد','تیرآهن','پروفیل','نبشی','ناودانی','ورق'];
+
 var orders=loadData(LS_ORDERS,defaultOrders);
 var products=loadData(LS_PRICES,defaultProducts);
-saveData(LS_ORDERS,orders);saveData(LS_PRICES,products);
+var categories=loadData(LS_CATS,defaultCategories);
+products.forEach(function(p){if(p.cat&&categories.indexOf(p.cat)===-1)categories.push(p.cat)});
+saveData(LS_ORDERS,orders);saveData(LS_PRICES,products);saveData(LS_CATS,categories);
 
 /* ===================== DASHBOARD ===================== */
 function refreshDashboard(){
@@ -356,40 +437,359 @@ function saveNewOrder(){
     showToast('سفارش جدید ثبت شد ✅','success');
 }
 
+/* ===================== CATEGORIES & PRODUCTS ===================== */
+function renderCategoryPills(){
+    var c=document.getElementById('price-cats');
+    var html='<span class="pill'+(priceCat==='همه'?' active':'')+'" data-cat="همه">همه</span>';
+    for(var i=0;i<categories.length;i++){
+      var cat=categories[i];
+      html+='<span class="pill'+(priceCat===cat?' active':'')+'" data-cat="'+cat.replace(/"/g,'&quot;')+'">'+cat+'</span>';
+    }
+    c.innerHTML=html;
+    c.querySelectorAll('.pill').forEach(function(p){
+      p.addEventListener('click',function(){
+        priceCat=this.dataset.cat;
+        renderCategoryPills();
+        renderPrices();
+      });
+    });
+}
+function fillProductCatSelect(selected){
+    var sel=document.getElementById('pm-cat');
+    sel.innerHTML=categories.map(function(c){
+      return '<option value="'+c.replace(/"/g,'&quot;')+'"'+(c===selected?' selected':'')+'>'+c+'</option>';
+    }).join('');
+}
+function openProductModal(idx){
+    document.getElementById('pm-idx').value=String(idx);
+    if(idx>=0&&products[idx]){
+      var p=products[idx];
+      document.getElementById('pm-title').textContent='✏️ ویرایش محصول';
+      document.getElementById('pm-name').value=p.name||'';
+      document.getElementById('pm-brand').value=p.brand||'';
+      document.getElementById('pm-unit').value=p.unit||'';
+      document.getElementById('pm-price').value=p.price||'';
+      fillProductCatSelect(p.cat||categories[0]);
+    }else{
+      document.getElementById('pm-title').textContent='➕ افزودن محصول جدید';
+      document.getElementById('pm-name').value='';
+      document.getElementById('pm-brand').value='';
+      document.getElementById('pm-unit').value='';
+      document.getElementById('pm-price').value='';
+      fillProductCatSelect(priceCat!=='همه'?priceCat:categories[0]);
+    }
+    document.getElementById('product-modal').classList.add('show');
+}
+function closeProductModal(){document.getElementById('product-modal').classList.remove('show')}
+function saveProductModal(){
+    var idx=Number(document.getElementById('pm-idx').value);
+    var name=document.getElementById('pm-name').value.trim();
+    var cat=document.getElementById('pm-cat').value;
+    var brand=document.getElementById('pm-brand').value.trim();
+    var unit=document.getElementById('pm-unit').value.trim();
+    var price=Number(toLatinDigits(document.getElementById('pm-price').value));
+    if(!name){showToast('نام محصول الزامی است','error');return}
+    if(!cat){showToast('ابتدا یک دسته‌بندی ایجاد کنید','error');return}
+    if(isNaN(price)||price<0){showToast('قیمت معتبر وارد کنید','error');return}
+    var obj={name:name,cat:cat,price:price};
+    if(brand) obj.brand=brand;
+    if(unit) obj.unit=unit;
+    if(idx>=0&&products[idx]){
+      products[idx]=obj;
+      showToast('محصول ویرایش شد ✅','success');
+    }else{
+      products.unshift(obj);
+      showToast('محصول جدید اضافه شد ✅','success');
+    }
+    saveData(LS_PRICES,products);
+    closeProductModal();
+    renderPrices();
+    refreshDashboard();
+}
+function deleteProduct(idx){
+    var p=products[idx];
+    if(!p)return;
+    if(!confirm('آیا از حذف «'+p.name+'» مطمئن هستید؟'))return;
+    products.splice(idx,1);
+    saveData(LS_PRICES,products);
+    renderPrices();
+    refreshDashboard();
+    showToast('محصول حذف شد','warn');
+}
+function openCatModal(){renderCatManageList();document.getElementById('cat-modal').classList.add('show')}
+function closeCatModal(){document.getElementById('cat-modal').classList.remove('show')}
+function renderCatManageList(){
+    var el=document.getElementById('cat-list-manage');
+    var html='';
+    for(var i=0;i<categories.length;i++){
+      var c=categories[i];
+      var cnt=products.filter(function(p){return p.cat===c}).length;
+      html+='<div class="cat-item">'
+        +'<input value="'+c.replace(/"/g,'&quot;')+'" id="cat-inp-'+i+'">'
+        +'<small style="color:var(--text-dim);white-space:nowrap">'+toPersianDigits(cnt)+' کالا</small>'
+        +'<button class="icon-btn edit" title="ذخیره نام" onclick="renameCategory('+i+')">💾</button>'
+        +'<button class="icon-btn del" title="حذف دسته" onclick="deleteCategory('+i+')">🗑️</button>'
+        +'</div>';
+    }
+    el.innerHTML=html||'<p style="color:var(--text-dim);text-align:center;padding:10px">دسته‌بندی وجود ندارد</p>';
+}
+function addCategory(){
+    var inp=document.getElementById('new-cat-name');
+    var name=inp.value.trim();
+    if(!name){showToast('نام دسته‌بندی را وارد کنید','error');return}
+    if(categories.indexOf(name)!==-1){showToast('این دسته‌بندی قبلاً وجود دارد','warn');return}
+    categories.push(name);
+    saveData(LS_CATS,categories);
+    inp.value='';
+    renderCatManageList();
+    renderCategoryPills();
+    showToast('دسته‌بندی «'+name+'» اضافه شد ✅','success');
+}
+function renameCategory(i){
+    var oldName=categories[i];
+    var newName=document.getElementById('cat-inp-'+i).value.trim();
+    if(!newName){showToast('نام نمی‌تواند خالی باشد','error');return}
+    if(newName===oldName)return;
+    if(categories.indexOf(newName)!==-1){showToast('این نام قبلاً وجود دارد','warn');return}
+    categories[i]=newName;
+    products.forEach(function(p){if(p.cat===oldName)p.cat=newName});
+    if(priceCat===oldName)priceCat=newName;
+    saveData(LS_CATS,categories);
+    saveData(LS_PRICES,products);
+    renderCatManageList();
+    renderCategoryPills();
+    renderPrices();
+    showToast('نام دسته‌بندی تغییر کرد ✅','success');
+}
+function deleteCategory(i){
+    var name=categories[i];
+    var cnt=products.filter(function(p){return p.cat===name}).length;
+    var msg=cnt>0
+      ? 'این دسته شامل '+toPersianDigits(cnt)+' محصول است. با حذف آن، این محصولات به دستهٔ «سایر» منتقل می‌شوند. ادامه می‌دهید؟'
+      : 'آیا از حذف دسته‌بندی «'+name+'» مطمئن هستید؟';
+    if(!confirm(msg))return;
+    categories.splice(i,1);
+    if(cnt>0){
+      if(categories.indexOf('سایر')===-1)categories.push('سایر');
+      products.forEach(function(p){if(p.cat===name)p.cat='سایر'});
+      saveData(LS_PRICES,products);
+    }
+    if(priceCat===name)priceCat='همه';
+    saveData(LS_CATS,categories);
+    renderCatManageList();
+    renderCategoryPills();
+    renderPrices();
+    refreshDashboard();
+    showToast('دسته‌بندی حذف شد','warn');
+}
+
 /* ===================== PRICES ===================== */
-var priceCat='همه', priceSearch='';
+var priceCat='همه', priceSearch='', pendingPriceEdits={};
 function renderPrices(){
     var list=priceCat==='همه'?products:products.filter(function(p){return p.cat===priceCat});
-    if(priceSearch){list=list.filter(function(p){return p.name.indexOf(priceSearch)>-1})}
+    if(priceSearch){list=list.filter(function(p){return p.name.indexOf(priceSearch)>-1||(p.brand&&p.brand.indexOf(priceSearch)>-1)})}
     var html='';
     for(var i=0;i<list.length;i++){
       var p=list[i];
       var globalIdx=products.indexOf(p);
-      html+='<div class="price-row"><span class="price-name">'+p.name+' <small style="color:var(--text-dim);font-size:11px">('+p.cat+')</small></span>'
-        +'<input class="price-input" data-idx="'+globalIdx+'" value="'+p.price+'" oninput="this.classList.add('dirty')" onchange="markPriceDirty('+globalIdx+',this)"></div>';
+      var isDirty=Object.prototype.hasOwnProperty.call(pendingPriceEdits,globalIdx);
+      var shownVal=isDirty?pendingPriceEdits[globalIdx]:p.price;
+      var meta=p.cat+(p.brand?' • '+p.brand:'')+(p.unit?' • '+p.unit:'');
+      html+='<div class="price-row">'
+        +'<div class="price-name">'+p.name+'<div style="color:var(--text-dim);font-size:11px;font-weight:400;margin-top:2px">'+meta+'</div></div>'
+        +'<div class="row-actions">'
+        +'<div class="price-stepper">'
+        +'<button class="step-btn" onclick="adjustSinglePrice('+globalIdx+',-100)" aria-label="کاهش ۱۰۰ تومان">−</button>'
+        +'<input class="price-input'+(isDirty?' dirty':'')+'" inputmode="numeric" data-idx="'+globalIdx+'" value="'+shownVal+'" oninput="markPriceDirty('+globalIdx+',this)">'
+        +'<button class="step-btn" onclick="adjustSinglePrice('+globalIdx+',100)" aria-label="افزایش ۱۰۰ تومان">+</button>'
+        +'</div>'
+        +'<button class="icon-btn edit" title="ویرایش" onclick="openProductModal('+globalIdx+')">✏️</button>'
+        +'<button class="icon-btn del" title="حذف" onclick="deleteProduct('+globalIdx+')">🗑️</button>'
+        +'</div></div>';
     }
     document.getElementById('prices-list').innerHTML=html||'<p style="text-align:center;padding:20px;color:var(--text-dim)">محصولی یافت نشد</p>';
+    updateDirtyBar();
 }
-function markPriceDirty(idx,el){products[idx].price=Number(toLatinDigits(el.value));el.classList.add('dirty')}
+function markPriceDirty(idx,el){
+    var val=Number(toLatinDigits(el.value).replace(/[,،\s]/g,''));
+    if(!isNaN(val)&&val>=0){
+      pendingPriceEdits[idx]=val;
+      el.classList.add('dirty');
+      updateDirtyBar();
+    }
+}
+function adjustSinglePrice(idx,delta){
+    var base=Object.prototype.hasOwnProperty.call(pendingPriceEdits,idx)?pendingPriceEdits[idx]:products[idx].price;
+    var next=Math.max(0,Math.round(base+delta));
+    pendingPriceEdits[idx]=next;
+    var inp=document.querySelector('.price-input[data-idx="'+idx+'"]');
+    if(inp){inp.value=next;inp.classList.add('dirty')}
+    updateDirtyBar();
+}
+function updateDirtyBar(){
+    var count=Object.keys(pendingPriceEdits).length;
+    var bar=document.getElementById('sticky-save-bar');
+    if(!bar)return;
+    if(count>0){
+      bar.classList.add('show');
+      document.getElementById('dirty-count-text').textContent=toPersianDigits(count)+' تغییر ذخیره‌نشده';
+    }else{
+      bar.classList.remove('show');
+    }
+}
+function discardDirtyPrices(){
+    pendingPriceEdits={};
+    renderPrices();
+    showToast('تغییرات لغو شد','warn');
+}
 function filterPrices(v){priceSearch=v;renderPrices()}
-function applyBulk(){
-    var pct=Number(document.getElementById('bulk-pct').value);
+function getFilteredProducts(){
     var list=priceCat==='همه'?products:products.filter(function(p){return p.cat===priceCat});
-    for(var i=0;i<list.length;i++){list[i].price=Math.round(list[i].price*(1+pct/100))}
-    saveData(LS_PRICES,products);renderPrices();refreshDashboard();
-    showToast((pct>0?'+':'')+pct+'٪ روی '+(priceCat==='همه'?'همه محصولات':priceCat)+' اعمال شد','warn');
+    if(priceSearch){list=list.filter(function(p){return p.name.indexOf(priceSearch)>-1||(p.brand&&p.brand.indexOf(priceSearch)>-1)})}
+    return list;
+}
+function applyQuickDelta(amount){
+    var list=getFilteredProducts();
+    if(!list.length)return;
+    for(var i=0;i<list.length;i++){
+      var idx=products.indexOf(list[i]);
+      var base=Object.prototype.hasOwnProperty.call(pendingPriceEdits,idx)?pendingPriceEdits[idx]:list[i].price;
+      pendingPriceEdits[idx]=Math.max(0,Math.round(base+amount));
+    }
+    renderPrices();
+    showToast((amount>0?'+':'')+toPersianDigits(amount)+' تومان روی '+toPersianDigits(list.length)+' کالا اعمال شد (ذخیره کنید)','warn');
+}
+function applyQuickPct(pct){
+    var list=getFilteredProducts();
+    if(!list.length)return;
+    for(var i=0;i<list.length;i++){
+      var idx=products.indexOf(list[i]);
+      var base=Object.prototype.hasOwnProperty.call(pendingPriceEdits,idx)?pendingPriceEdits[idx]:list[i].price;
+      pendingPriceEdits[idx]=Math.max(0,Math.round(base*(1+pct/100)));
+    }
+    renderPrices();
+    showToast((pct>0?'+':'')+toPersianDigits(pct)+'٪ روی '+toPersianDigits(list.length)+' کالا اعمال شد (ذخیره کنید)','warn');
+}
+function applyBulk(){
+    var pct=Number(toLatinDigits(document.getElementById('bulk-pct').value));
+    if(isNaN(pct)||!pct){showToast('درصد معتبر وارد کنید','error');return}
+    applyQuickPct(pct);
 }
 function savePrices(){
-    var inputs=document.querySelectorAll('.price-input');
-    for(var i=0;i<inputs.length;i++){
-      var el=inputs[i];
-      var idx=Number(el.dataset.idx);
-      var val=Number(toLatinDigits(el.value));
-      if(val&&!isNaN(val)){products[idx].price=val;el.classList.remove('dirty')}
+    var keys=Object.keys(pendingPriceEdits);
+    if(keys.length>0){
+      keys.forEach(function(k){
+        var idx=Number(k);
+        if(products[idx]) products[idx].price=pendingPriceEdits[k];
+      });
+      pendingPriceEdits={};
+    }else{
+      var inputs=document.querySelectorAll('.price-input');
+      for(var i=0;i<inputs.length;i++){
+        var el=inputs[i];
+        var idx=Number(el.dataset.idx);
+        var val=Number(toLatinDigits(el.value).replace(/[,،\s]/g,''));
+        if(val&&!isNaN(val)){products[idx].price=val;el.classList.remove('dirty')}
+      }
     }
     saveData(LS_PRICES,products);
+    renderPrices();
     showToast('قیمت‌ها ذخیره شد ✅','success');
     refreshDashboard();
+}
+
+/* ===================== SMART BULK PASTE ===================== */
+function normText(s){
+    return toLatinDigits(String(s||'')).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
+}
+function openPasteModal(){
+    document.getElementById('paste-input').value='';
+    document.getElementById('paste-preview').style.display='none';
+    document.getElementById('paste-apply-btn').disabled=true;
+    var sel=document.getElementById('paste-default-cat');
+    var defCat=priceCat!=='همه'?priceCat:categories[0];
+    sel.innerHTML=categories.map(function(c){
+      return '<option value="'+c.replace(/"/g,'&quot;')+'"'+(c===defCat?' selected':'')+'>'+c+'</option>';
+    }).join('');
+    document.getElementById('paste-modal').classList.add('show');
+}
+function closePasteModal(){document.getElementById('paste-modal').classList.remove('show')}
+function parseBulkText(raw){
+    var lines=String(raw||'').split(/\r?\n/);
+    var out=[];
+    for(var i=0;i<lines.length;i++){
+      var line=lines[i].trim();
+      if(!line)continue;
+      var lat=toLatinDigits(line).replace(/تومان|ريال|ریال/g,'').trim();
+      var m=lat.match(/^(.*?)[\s:\-–—=,\t]+([0-9][0-9,،\.]*)\s*$/);
+      if(!m)continue;
+      var name=m[1].replace(/[:\-–—=,\t]+$/,'').trim();
+      var price=Number(m[2].replace(/[,،]/g,''));
+      if(!name||isNaN(price)||price<=0)continue;
+      var nName=normText(name);
+      var matchIdx=-1;
+      for(var j=0;j<products.length;j++){
+        if(normText(products[j].name)===nName){matchIdx=j;break}
+      }
+      if(matchIdx===-1){
+        for(var j=0;j<products.length;j++){
+          var pn=normText(products[j].name);
+          if(pn.indexOf(nName)>-1||nName.indexOf(pn)>-1){matchIdx=j;break}
+        }
+      }
+      out.push({name:name,price:Math.round(price),matchIdx:matchIdx});
+    }
+    return out;
+}
+function previewBulkPaste(){
+    var items=parseBulkText(document.getElementById('paste-input').value);
+    var addNew=document.getElementById('paste-add-new').checked;
+    var box=document.getElementById('paste-preview');
+    var btn=document.getElementById('paste-apply-btn');
+    var actionable=items.filter(function(x){return x.matchIdx>=0||addNew});
+    if(!actionable.length){
+      box.style.display='none';
+      btn.disabled=true;
+      return;
+    }
+    var html='';
+    actionable.forEach(function(it){
+      if(it.matchIdx>=0){
+        var p=products[it.matchIdx];
+        var diff=it.price-p.price;
+        var cls=diff>0?'up':(diff<0?'down':'');
+        var diffTxt=diff===0?'بدون تغییر':((diff>0?'+':'')+toPersianDigits(diff));
+        html+='<div class="paste-preview-row"><span>'+p.name+'</span>'
+          +'<span style="white-space:nowrap">'+toPersianDigits(p.price)+' ← <strong>'+toPersianDigits(it.price)+'</strong> <small class="pp-diff '+cls+'">('+diffTxt+')</small></span></div>';
+      }else{
+        html+='<div class="paste-preview-row"><span>➕ '+it.name+'</span><span class="pp-diff new">جدید • '+toPersianDigits(it.price)+'</span></div>';
+      }
+    });
+    box.innerHTML=html;
+    box.style.display='block';
+    btn.disabled=false;
+    btn.textContent='✅ اعمال '+toPersianDigits(actionable.length)+' تغییر';
+}
+function applyBulkPaste(){
+    var items=parseBulkText(document.getElementById('paste-input').value);
+    var addNew=document.getElementById('paste-add-new').checked;
+    var defCat=document.getElementById('paste-default-cat').value||categories[0]||'سایر';
+    var updated=0, added=0;
+    items.forEach(function(it){
+      if(it.matchIdx>=0){
+        products[it.matchIdx].price=it.price;
+        updated++;
+      }else if(addNew){
+        products.unshift({name:it.name,cat:defCat,price:it.price});
+        added++;
+      }
+    });
+    pendingPriceEdits={};
+    saveData(LS_PRICES,products);
+    closePasteModal();
+    renderPrices();
+    refreshDashboard();
+    showToast(toPersianDigits(updated)+' قیمت آپدیت و '+toPersianDigits(added)+' محصول جدید اضافه شد ✅','success');
 }
 
 /* ===================== SETTINGS ===================== */
@@ -403,7 +803,7 @@ function saveSettingsAndTest(){
     showToast('تنظیمات ذخیره شد','success');
 }
 function downloadBackup(){
-    var data=JSON.stringify({orders:orders,products:products,exportTime:new Date().toISOString()},null,2);
+    var data=JSON.stringify({orders:orders,products:products,categories:categories,exportTime:new Date().toISOString()},null,2);
     var blob=new Blob([data],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zagros_ahan_backup.json';a.click();
     showToast('فایل بکاپ دانلود شد','success');
@@ -411,8 +811,10 @@ function downloadBackup(){
 function resetSampleData(){
     orders=JSON.parse(JSON.stringify(defaultOrders));
     products=JSON.parse(JSON.stringify(defaultProducts));
-    saveData(LS_ORDERS,orders);saveData(LS_PRICES,products);
-    renderOrders();renderPrices();refreshDashboard();
+    categories=JSON.parse(JSON.stringify(defaultCategories));
+    priceCat='همه';
+    saveData(LS_ORDERS,orders);saveData(LS_PRICES,products);saveData(LS_CATS,categories);
+    renderOrders();renderCategoryPills();renderPrices();refreshDashboard();
     showToast('داده‌های نمونه بازنشانی شد','warn');
 }
 
@@ -451,7 +853,7 @@ document.getElementById('market-toggle-btn').addEventListener('click',toggleMark
 
 /* ===================== INIT ===================== */
 function initApp(){
-    initMarket();initSettings();refreshDashboard();renderOrders();renderPrices();
+    initMarket();initSettings();renderCategoryPills();refreshDashboard();renderOrders();renderPrices();
 }
 document.addEventListener('DOMContentLoaded',initApp);
 </script>

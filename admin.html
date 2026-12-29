@@ -139,6 +139,7 @@ a{color:var(--amber);text-decoration:none}
   <div class="quick-actions">
     <button class="btn btn-crimson btn-sm" onclick="switchTab(1)">📦 سفارش جدید</button>
     <button class="btn btn-amber btn-sm" onclick="switchTab(2)">💰 تغییر قیمت</button>
+    <button class="btn btn-emerald btn-sm" onclick="openDealsModal()">🔥 شگفت‌انگیزها</button>
     <button class="btn btn-outline btn-sm" onclick="refreshDashboard()">🔄 بروزرسانی</button>
   </div>
   <div class="section-title">📋 سفارش‌های اخیر</div>
@@ -164,6 +165,7 @@ a{color:var(--amber);text-decoration:none}
   <div class="toolbar-row">
     <button class="btn btn-crimson btn-sm" style="flex:1" onclick="openProductModal(-1)">➕ افزودن محصول</button>
     <button class="btn btn-outline btn-sm" style="flex:1" onclick="openCatModal()">🗂️ مدیریت دسته‌ها</button>
+    <button class="btn btn-amber btn-sm" style="flex:1" onclick="openDealsModal()">🔥 پیشنهادهای شگفت‌انگیز</button>
   </div>
   <input class="search-box" id="price-search" placeholder="🔍 جستجوی محصول..." oninput="filterPrices(this.value)">
   <div class="pills" id="price-cats"></div>
@@ -212,6 +214,38 @@ a{color:var(--amber);text-decoration:none}
     در مرورگر موبایل منو باز کنید و «افزودن به صفحه اصلی» را انتخاب کنید تا اپلیکیشن به صورت مستقل نصب شود.
   </div>
 </section>
+
+<!-- DEALS MODAL -->
+<div class="modal-overlay" id="deals-modal">
+  <div class="modal-content" style="max-height:88vh;overflow-y:auto">
+    <h3>🔥 مدیریت پیشنهادهای شگفت‌انگیز</h3>
+    <p style="font-size:12px;color:var(--text-dim);margin-bottom:10px;line-height:1.7">تغییرات بلافاصله در مرورگر ذخیره و در صفحه اصلی همین دامنه نمایش داده می‌شوند. برای انتشار روی گیت‌هاب، دکمه «کپی کد» را بزنید و داخل <code>index.html</code> جایگزین کنید.</p>
+    <div id="deals-manage-list" style="margin-bottom:12px"></div>
+    <div class="card-glass" style="padding:12px;margin-bottom:12px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px" id="dm-form-title">➕ افزودن پیشنهاد جدید</div>
+      <input type="hidden" id="dm-idx" value="-1">
+      <div class="form-group"><label>عنوان پیشنهاد</label><input id="dm-title" placeholder="مثلاً پکیج ویژه میلگرد ۱۴ ذوب‌آهن"></div>
+      <div style="display:flex;gap:8px">
+        <div class="form-group" style="flex:1"><label>شناسه محصول (id)</label><input id="dm-id" type="number" value="1"></div>
+        <div class="form-group" style="flex:1"><label>درصد فروش رفته (۰ تا ۱۰۰)</label><input id="dm-sold" type="number" min="0" max="100" value="70"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="form-group" style="flex:1"><label>قیمت قبلی (تومان)</label><input id="dm-old" type="number" placeholder="31100"></div>
+        <div class="form-group" style="flex:1"><label>قیمت جدید (تومان)</label><input id="dm-new" type="number" placeholder="29850"></div>
+      </div>
+      <div class="form-group"><label>متن تخفیف</label><input id="dm-off" placeholder="مثلاً ۴٪ تخفیف"></div>
+      <div class="form-group"><label>توضیح کوتاه</label><input id="dm-note" placeholder="مثلاً تحویل فوری از انبار کرمانشاه"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-emerald btn-sm" style="flex:1" onclick="saveDealForm()">💾 ذخیره پیشنهاد</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDealForm()">پاک کردن</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-amber btn-sm" style="flex:1" onclick="copyDealsCode()">📋 کپی کد برای index.html</button>
+      <button class="btn btn-outline btn-sm" onclick="closeDealsModal()">بستن</button>
+    </div>
+  </div>
+</div>
 
 <!-- ORDER MODAL -->
 <div class="modal-overlay" id="order-modal">
@@ -366,6 +400,82 @@ function loadData(key,def){try{var d=JSON.parse(localStorage.getItem(key));retur
 function saveData(key,val){localStorage.setItem(key,JSON.stringify(val))}
 
 var LS_CATS='zagros_categories';
+var LS_DEALS='zagros_special_deals';
+var defaultDeals=[
+  {id:1,title:'پکیج ویژه میلگرد ۱۴ ذوب‌آهن',off:'۴٪ تخفیف',oldPrice:31100,newPrice:29850,soldPct:78,note:'تحویل فوری از انبار کرمانشاه'},
+  {id:5,title:'تیرآهن ۱۸ سبک IPE (شاخه‌ای)',off:'۳.۵٪ تخفیف',oldPrice:35450,newPrice:34200,soldPct:62,note:'مناسب پروژه‌های سقف و اسکلت'},
+  {id:7,title:'باندل قوطی ۴۰×۴۰ ضخامت ۲',off:'۲.۸٪ تخفیف',oldPrice:45500,newPrice:44200,soldPct:84,note:'تخفیف نقدی برای خرید بالای ۲ تن'}
+];
+var specialDeals=loadData(LS_DEALS,defaultDeals);
+function openDealsModal(){renderDealsManageList();resetDealForm();document.getElementById('deals-modal').classList.add('open');}
+function closeDealsModal(){document.getElementById('deals-modal').classList.remove('open');}
+function renderDealsManageList(){
+  var el=document.getElementById('deals-manage-list');
+  if(!el)return;
+  if(!specialDeals.length){el.innerHTML='<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:8px">هیچ پیشنهادی ثبت نشده است.</div>';return;}
+  el.innerHTML=specialDeals.map(function(d,i){
+    return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;margin-bottom:6px">'
+      +'<div style="font-size:12px;line-height:1.6"><strong>'+d.title+'</strong><br><span style="color:var(--text-dim)">'+d.off+' | '+Number(d.oldPrice).toLocaleString('fa-IR')+' ← '+Number(d.newPrice).toLocaleString('fa-IR')+' ت | فروش: '+d.soldPct+'٪</span></div>'
+      +'<div style="display:flex;gap:4px;shrink:0"><button class="btn btn-outline btn-sm" onclick="editDeal('+i+')">✏️</button><button class="btn btn-outline btn-sm" onclick="deleteDeal('+i+')">🗑️</button></div>'
+      +'</div>';
+  }).join('');
+}
+function resetDealForm(){
+  document.getElementById('dm-idx').value='-1';
+  document.getElementById('dm-form-title').innerText='➕ افزودن پیشنهاد جدید';
+  document.getElementById('dm-title').value='';
+  document.getElementById('dm-id').value='1';
+  document.getElementById('dm-sold').value='70';
+  document.getElementById('dm-old').value='';
+  document.getElementById('dm-new').value='';
+  document.getElementById('dm-off').value='';
+  document.getElementById('dm-note').value='';
+}
+function editDeal(i){
+  var d=specialDeals[i];if(!d)return;
+  document.getElementById('dm-idx').value=String(i);
+  document.getElementById('dm-form-title').innerText='✏️ ویرایش پیشنهاد';
+  document.getElementById('dm-title').value=d.title||'';
+  document.getElementById('dm-id').value=d.id||1;
+  document.getElementById('dm-sold').value=d.soldPct||0;
+  document.getElementById('dm-old').value=d.oldPrice||0;
+  document.getElementById('dm-new').value=d.newPrice||0;
+  document.getElementById('dm-off').value=d.off||'';
+  document.getElementById('dm-note').value=d.note||'';
+}
+function saveDealForm(){
+  var title=document.getElementById('dm-title').value.trim();
+  if(!title){showToast('عنوان پیشنهاد الزامی است','warn');return;}
+  var item={
+    id:Number(document.getElementById('dm-id').value)||1,
+    title:title,
+    off:document.getElementById('dm-off').value.trim()||'تخفیف ویژه',
+    oldPrice:Number(document.getElementById('dm-old').value)||0,
+    newPrice:Number(document.getElementById('dm-new').value)||0,
+    soldPct:Math.max(0,Math.min(100,Number(document.getElementById('dm-sold').value)||0)),
+    note:document.getElementById('dm-note').value.trim()
+  };
+  var idx=Number(document.getElementById('dm-idx').value);
+  if(idx>=0&&idx<specialDeals.length){specialDeals[idx]=item;}else{specialDeals.push(item);}
+  saveData(LS_DEALS,specialDeals);
+  renderDealsManageList();
+  resetDealForm();
+  showToast('پیشنهاد شگفت‌انگیز ذخیره شد','ok');
+}
+function deleteDeal(i){
+  specialDeals.splice(i,1);
+  saveData(LS_DEALS,specialDeals);
+  renderDealsManageList();
+  showToast('پیشنهاد حذف شد','warn');
+}
+function copyDealsCode(){
+  var code='const defaultSpecialDeals = '+JSON.stringify(specialDeals,null,2)+';';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(function(){showToast('کد کپی شد! در index.html جایگزین کنید','ok');});
+  }else{
+    prompt('کد زیر را کپی کنید:',code);
+  }
+}
 var defaultCategories=['میلگرد','تیرآهن','پروفیل','نبشی','ناودانی','ورق'];
 
 var orders=loadData(LS_ORDERS,defaultOrders);

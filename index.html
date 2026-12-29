@@ -5217,11 +5217,16 @@
       }
     ];
 
-    const specialDeals = [
+    const defaultSpecialDeals = [
       { id: 1, title: 'پکیج ویژه میلگرد ۱۴ ذوب‌آهن', off: '۴٪ تخفیف', oldPrice: 31100, newPrice: 29850, soldPct: 78, note: 'تحویل فوری از انبار کرمانشاه' },
       { id: 5, title: 'تیرآهن ۱۸ سبک IPE (شاخه‌ای)', off: '۳.۵٪ تخفیف', oldPrice: 35450, newPrice: 34200, soldPct: 62, note: 'مناسب پروژه‌های سقف و اسکلت' },
       { id: 7, title: 'باندل قوطی ۴۰×۴۰ ضخامت ۲', off: '۲.۸٪ تخفیف', oldPrice: 45500, newPrice: 44200, soldPct: 84, note: 'تخفیف نقدی برای خرید بالای ۲ تن' }
     ];
+    let specialDeals = defaultSpecialDeals;
+    try {
+      const savedDeals = JSON.parse(localStorage.getItem('zagros_special_deals'));
+      if (Array.isArray(savedDeals) && savedDeals.length) specialDeals = savedDeals;
+    } catch (e) {}
 
     const articles = [
       {

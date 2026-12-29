@@ -407,8 +407,8 @@ var defaultDeals=[
   {id:7,title:'باندل قوطی ۴۰×۴۰ ضخامت ۲',off:'۲.۸٪ تخفیف',oldPrice:45500,newPrice:44200,soldPct:84,note:'تخفیف نقدی برای خرید بالای ۲ تن'}
 ];
 var specialDeals=loadData(LS_DEALS,defaultDeals);
-function openDealsModal(){renderDealsManageList();resetDealForm();document.getElementById('deals-modal').classList.add('open');}
-function closeDealsModal(){document.getElementById('deals-modal').classList.remove('open');}
+function openDealsModal(){renderDealsManageList();resetDealForm();document.getElementById('deals-modal').classList.add('show');}
+function closeDealsModal(){document.getElementById('deals-modal').classList.remove('show');}
 function renderDealsManageList(){
   var el=document.getElementById('deals-manage-list');
   if(!el)return;

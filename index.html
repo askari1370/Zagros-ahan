@@ -5735,6 +5735,9 @@
         submitBtn.innerHTML = 'در حال ارسال سفارش...';
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       try {
         const res = await fetch(ORDER_EMAIL_ENDPOINT, {
           method: 'POST',
@@ -5742,16 +5745,24 @@
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || ('HTTP ' + res.status));
+        }
         showToast(`${name} عزیز، سفارش شما ثبت و برای بخش فروش ارسال شد!`);
         form.reset();
         orderItems = [{ id: products[0]?.id || 1, qty: 10, unit: 'شاخه' }];
         renderOrderRows();
       } catch (err) {
-        showToast('ارسال آنلاین با خطا مواجه شد. لطفاً دوباره تلاش کنید یا متن پیش‌فاکتور را کپی کنید.');
+        const msg = err.name === 'AbortError'
+          ? 'زمان ارسال تمام شد (احتمالاً مشکل اتصال به FormSubmit). لطفاً دوباره تلاش کنید یا متن پیش‌فاکتور را کپی کنید.'
+          : 'ارسال آنلاین با خطا مواجه شد. لطفاً دوباره تلاش کنید یا متن پیش‌فاکتور را کپی کنید.';
+        showToast(msg);
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = oldBtnText;

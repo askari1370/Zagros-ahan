@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زاگرس آهن | وب‌اپلیکیشن هوشمند استعلام، محاسبه و خرید آهن‌آلات</title>
+
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            forge: {
+              950: '#090B0E',
+              900: '#11151C',
+              800: '#1A202B',
+              700: '#262F3F'
+            },
+            steel: {
+              50: '#F4F6F9',
+              100: '#E7ECF2',
+              200: '#D0D7E2',
+              500: '#5A6577',
+              700: '#2D3543'
+            },
+            zagros: {
+              DEFAULT: '#9E0B30',
+              dark: '#720621',
+              bright: '#E11D48'
+            },
+            ember: '#F59E0B'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #F2F4F8;
+      color: #11151C;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .steel-hero-bg {
+      background-color: #0B0E14;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(158, 11, 48, 0.38), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 85% 85%, rgba(245, 158, 11, 0.18), transparent 60%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255,255,255,0.015) 0px,
+          rgba(255,255,255,0.015) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+    }
+
+    .deals-bg {
+      background-color: #12090D;
+      background-image:
+        radial-gradient(ellipse 60% 60% at 90% 20%, rgba(225, 29, 72, 0.25), transparent 65%),
+        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(245, 158, 11, 0.16), transparent 60%);
+    }
+
+    .hazard-accent {
+      background: repeating-linear-gradient(-55deg, #9E0B30, #9E0B30 10px, #720621 10px, #720621 20px);
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 32s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    input[type="range"].steel-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #262F3F;
+      outline: none;
+    }
+    input[type="range"].steel-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #E11D48;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.25);
+    }
+
+    .cat-card {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cat-card:hover {
+      transform: translateY(-3px);
+      border-color: #9E0B30;
+    }
+    .cat-card.active {
+      background: #11151C;
+      color: #FFFFFF;
+      border-color: #9E0B30;
+      box-shadow: 0 14px 32px -12px rgba(158, 11, 48, 0.45);
+    }
+    .cat-card.active .cat-sub { color: #CBD5E1; }
+    .cat-card.active .cat-icon-box {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: rgba(225, 29, 72, 0.5);
+      color: #FB7185;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .live-dot { animation: pulseRing 2s infinite; }
+
+    /* Hide scrollbar for clean pill rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      body > *:not(#invoice-modal) { display: none !important; }
+      #invoice-modal { position: static !important; background: white !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+  <!-- TOP LIVE TICKER BAR -->
+  <div class="bg-forge-950 text-slate-300 border-b border-white/10 text-[11px] sm:text-xs">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 min-h-[40px] py-1.5 flex items-center justify-between gap-4 overflow-hidden">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+        <span class="font-bold text-white">بازار باز</span>
+        <span class="hidden sm:inline text-slate-400">| انبار مرکزی کرمانشاه</span>
+      </div>
+      <div class="flex-1 overflow-hidden mx-4 hidden md:block">
+        <div class="ticker-track gap-8 tabular-nums font-semibold">
+          <span>میلگرد ۱۴ ذوب‌آهن: <b class="text-white">۲۹٬۸۵۰</b> <span class="text-emerald-400">▲ ۰.۸٪</span></span>
+          <span>تیرآهن ۱۸ ذوب‌آهن: <b class="text-white">۷٬۷۲۹٬۲۰۰</b> <span class="text-rose-400">▼ ۰.۴٪</span></span>
+          <span>پروفیل ۴۰×۴۰ ضخامت ۲: <b class="text-white">۴۴٬۲۰۰</b> <span class="text-slate-400">— ۰.۰٪</span></span>
+          <span>نبشی ۴۰×۴۰ ناب تبریز: <b class="text-white">۳۲٬۷۰۰</b> <span class="text-emerald-400">▲ ۱.۱٪</span></span>
+          <span>میلگرد ۱۶ آناهیتا: <b class="text-white">۲۹٬۴۰۰</b> <span class="text-emerald-400">▲ ۰.۳٪</span></span>
+          <span>میلگرد ۱۴ ذوب‌آهن: <b class="text-white">۲۹٬۸۵۰</b> <span class="text-emerald-400">▲ ۰.۸٪</span></span>
+          <span>تیرآهن ۱۸ ذوب‌آهن: <b class="text-white">۷٬۷۲۹٬۲۰۰</b> <span class="text-rose-400">▼ ۰.۴٪</span></span>
+          <span>پروفیل ۴۰×۴۰ ضخامت ۲: <b class="text-white">۴۴٬۲۰۰</b> <span class="text-slate-400">— ۰.۰٪</span></span>
+        </div>
+      </div>
+      <a href="tel:08330000000" class="text-amber-400 hover:text-amber-300 font-bold shrink-0 flex items-center gap-1.5">
+        <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+        <span class="tabular-nums">۰۸۳-۳۰۰۰-۰۰۰۰</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ULTRA-ATTRACTIVE GLASSMORPHIC DARK-FORGED HEADER -->
+  <header class="sticky top-0 z-40 bg-gradient-to-b from-forge-950/95 via-forge-950/92 to-forge-900/90 backdrop-blur-2xl border-b border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+    <!-- Glowing top accent hairline -->
+    <div class="h-[2px] w-full bg-gradient-to-l from-zagros via-amber-400 to-zagros-bright"></div>
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-4 md:px-8 min-h-[72px] py-3 md:min-h-[82px] md:py-0 flex items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2 shrink-0 group">
+        <div class="relative shrink-0">
+          <div class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-zagros-bright via-amber-400 to-zagros opacity-40 blur-md group-hover:opacity-80 transition-opacity"></div>
+          <div class="relative w-9 h-9 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-amber-300 via-zagros-bright to-zagros p-[2px] shadow-xl overflow-hidden">
+            <img src="photo_1798480922700.webp" alt="زاگرس آهن" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover rounded-[10px] bg-white" />
+            <div class="hidden w-full h-full rounded-[10px] bg-forge-950 flex items-center justify-center text-amber-300 font-black text-base tracking-tighter">ز</div>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <div class="text-base sm:text-lg xl:text-2xl font-black tracking-tight text-white leading-normal py-0.5 flex items-center gap-1.5">
+            <span class="bg-gradient-to-l from-white via-slate-100 to-amber-200 bg-clip-text text-transparent whitespace-nowrap">زاگرس آهن</span>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded-full bg-gradient-to-l from-amber-400/20 to-zagros-bright/20 text-amber-300 border border-amber-400/40 shadow-inner shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+              PRO
+            </span>
+          </div>
+          <div class="hidden xl:block text-[11px] font-medium text-slate-300/85 mt-1 whitespace-nowrap">
+            مرجع هوشمند قیمت و تامین مستقیم فولاد
+          </div>
+        </div>
+      </a>
+
+      <!-- Sleek Frosted Pill Navigation (Desktop only: lg+ to prevent overlap) -->
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-white/[0.06] border border-white/15 rounded-full p-1 text-[11px] xl:text-xs font-bold text-slate-200 shadow-inner shrink-0">
+        <a href="#categories" class="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 hover:text-white transition-all whitespace-nowrap">دسته‌بندی</a>
+        <a href="#deals" class="px-2 xl:px-3 py-1.5 rounded-full bg-zagros/25 hover:bg-zagros/40 text-amber-300 border border-amber-400/25 transition-all whitespace-nowrap">پیشنهاد ویژه</a>
+        <a href="#prices" class="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 hover:text-white transition-all whitespace-nowrap">قیمت روز</a>
+        <a href="#calculator" class="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 hover:text-white transition-all whitespace-nowrap">محاسبه‌گر</a>
+        <a href="#articles" class="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 hover:text-white transition-all whitespace-nowrap">مقالات</a>
+        <a href="#about" class="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 hover:text-white transition-all whitespace-nowrap">درباره ما</a>
+        <a href="#contact" class="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 hover:text-white transition-all whitespace-nowrap">تماس با ما</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleRagChat(true)" class="hidden sm:flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 xl:py-2.5 rounded-xl bg-white/[0.08] hover:bg-zagros/35 border border-white/20 text-white text-[11px] xl:text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300 hidden xl:block"></i>
+          چت RAG
+        </button>
+        <a href="#order" class="group relative flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 xl:px-4 py-2 xl:py-2.5 rounded-xl bg-gradient-to-l from-zagros via-zagros-bright to-amber-500 hover:brightness-110 hover:-translate-y-0.5 text-white text-[11px] xl:text-sm font-black shadow-[0_6px_18px_rgba(225,29,72,0.4)] transition-all">
+          <i data-lucide="clipboard-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span>ثبت سفارش</span>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 hidden xl:inline transition-transform group-hover:-translate-x-0.5"></i>
+        </a>
+        <!-- Mobile & Tablet Hamburger Menu Button -->
+        <button type="button" aria-label="منو" onclick="const m=document.getElementById('mobile-menu');m.classList.toggle('hidden');" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white transition-colors shrink-0 cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-forge-950/98 backdrop-blur-2xl px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-200">
+        <a href="#categories" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="grid-2x2" class="w-4 h-4 text-slate-400"></i>دسته‌بندی
+        </a>
+        <a href="#deals" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-zagros/20 text-amber-300 border border-amber-400/25">
+          <i data-lucide="flame" class="w-4 h-4"></i>پیشنهاد ویژه
+        </a>
+        <a href="#bestsellers" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="trending-up" class="w-4 h-4 text-slate-400"></i>پرفروش‌ها
+        </a>
+        <a href="#prices" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="table" class="w-4 h-4 text-slate-400"></i>قیمت روز
+        </a>
+        <a href="#calculator" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="calculator" class="w-4 h-4 text-slate-400"></i>محاسبه‌گر بار
+        </a>
+        <a href="#articles" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="book-open" class="w-4 h-4 text-slate-400"></i>مقالات
+        </a>
+        <a href="#about" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="info" class="w-4 h-4 text-amber-300"></i>درباره ما
+        </a>
+        <a href="#contact" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10">
+          <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>تماس با ما
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAMATIC FORGED-STEEL HERO -->
+  <section id="top" class="steel-hero-bg text-white relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] md:text-xs font-bold text-amber-300 mb-5">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          ارسال مستقیم از انبار کرمانشاه تا پای کار — تضمین باسکول
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl xl:text-[56px] font-black leading-[1.45] sm:leading-[1.48] xl:leading-[1.5] mb-5">
+          خرید دقیق <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-400 via-orange-300 to-rose-400">آهن‌آلات</span><br />
+          با قیمت زنده و دستیار هوشمند
+        </h1>
+
+        <p class="text-slate-300 text-sm md:text-lg max-w-xl leading-relaxed mb-7">
+          روند ۷ روزه تا ۱ ساله مقاطع فولادی را مقایسه کنید، خودروی مناسب حمل را ببینید و با چت‌بات RAG زاگرس آهن در چند ثانیه پاسخ تخصصی بگیرید.
+        </p>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 p-2 rounded-2xl max-w-2xl flex flex-col sm:flex-row gap-2 shadow-2xl">
+          <div class="flex-1 flex items-center gap-3 px-3 py-2">
+            <i data-lucide="search" class="w-5 h-5 text-slate-300 shrink-0"></i>
+            <input id="hero-search" type="text" placeholder="جستجوی سریع (مثلاً: میلگرد ۱۴، تیرآهن ۱۸، پروفیل...)" class="w-full bg-transparent text-white placeholder-slate-400 text-sm font-medium focus:outline-none" oninput="handleSearch(this.value)" />
+          </div>
+          <a href="#prices" class="bg-zagros hover:bg-zagros-bright text-white px-6 py-3 rounded-xl text-sm font-black text-center transition-colors shrink-0">
+            مشاهده قیمت‌ها
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 max-w-xl mt-8 pt-6 border-t border-white/10">
+          <div>
+            <div class="text-xl md:text-3xl font-black tabular-nums text-white">+۲٬۴۰۰</div>
+            <div class="text-[11px] md:text-xs text-slate-400 mt-0.5">تن تحویل موفق</div>
+          </div>
+          <div>
+            <div class="text-xl md:text-3xl font-black tabular-nums text-amber-400">۴ ناوگان</div>
+            <div class="text-[11px] md:text-xs text-slate-400 mt-0.5">نیسان تا تریلی</div>
+          </div>
+          <div>
+            <div class="text-xl md:text-3xl font-black tabular-nums text-emerald-400">۱۰۰٪</div>
+            <div class="text-[11px] md:text-xs text-slate-400 mt-0.5">تضمین آنالیز و وزن</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Steel Showcase Card -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl bg-gradient-to-br from-forge-800 via-forge-900 to-forge-950 border border-white/15 p-5 md:p-7 shadow-2xl overflow-hidden">
+          <div class="absolute -top-20 -left-20 w-56 h-56 rounded-full bg-zagros/30 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-ember/20 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
+            <div class="flex items-center gap-2.5">
+              <img src="photo_1798480922700.webp" alt="" class="w-8 h-8 rounded-lg bg-white p-0.5" />
+              <div>
+                <div class="text-xs font-black text-white">ویترین مقاطع پرمصرف امروز</div>
+                <div class="text-[11px] text-slate-400">به‌روزرسانی لحظه‌ای</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">موجود</span>
+          </div>
+
+          <div class="relative z-10 bg-forge-950/70 rounded-2xl border border-white/10 p-4 mb-4">
+            <svg viewBox="0 0 380 140" class="w-full h-32 md:h-36">
+              <defs>
+                <linearGradient id="beamTop" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/>
+                </linearGradient>
+                <linearGradient id="beamSide" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0F172A"/>
+                </linearGradient>
+                <linearGradient id="rebarGrad" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#9CA3AF"/><stop offset="40%" stop-color="#4B5563"/><stop offset="100%" stop-color="#1F2937"/>
+                </linearGradient>
+                <linearGradient id="crimsonGlow" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#F59E0B"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(20, 18)">
+                <polygon points="30,22 250,22 250,76 30,76" fill="url(#beamSide)" stroke="#64748B" stroke-width="0.6"/>
+                <polygon points="0,12 220,12 250,22 30,22" fill="url(#beamTop)"/>
+                <rect x="0" y="12" width="220" height="10" fill="#475569"/>
+                <polygon points="0,76 220,76 250,86 30,86" fill="#1E293B"/>
+                <rect x="0" y="76" width="220" height="12" fill="#334155"/>
+                <path d="M220,12 H286 V24 H260 V74 H286 V86 H220 V74 H246 V24 H220 Z" fill="url(#beamTop)" stroke="#E2E8F0" stroke-width="0.8"/>
+                <line x1="296" y1="12" x2="296" y2="86" stroke="url(#crimsonGlow)" stroke-width="2" stroke-dasharray="3 2"/>
+                <text x="304" y="53" fill="#FDA4AF" font-size="11" font-family="monospace" font-weight="bold">IPE-180</text>
+              </g>
+              <g transform="translate(18, 108)">
+                <rect x="0" y="0" width="245" height="9" rx="4.5" fill="url(#rebarGrad)"/>
+                <rect x="12" y="11" width="245" height="9" rx="4.5" fill="url(#rebarGrad)"/>
+                <rect x="26" y="22" width="220" height="8" rx="4" fill="url(#rebarGrad)"/>
+                <text x="278" y="19" fill="#FCD34D" font-size="10" font-family="monospace" font-weight="bold">Ø14 A3</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-2 gap-3">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+              <div class="text-[11px] text-slate-400">میلگرد ۱۴ ذوب‌آهن</div>
+              <div class="text-base md:text-lg font-black tabular-nums text-white mt-0.5">۲۹٬۸۵۰ <span class="text-[10px] text-slate-400 font-normal">ت/ک‌گ</span></div>
+              <div class="text-[11px] text-emerald-400 font-bold mt-1">▲ ۰.۸٪ هفتگی</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+              <div class="text-[11px] text-slate-400">تیرآهن ۱۸ ذوب‌آهن</div>
+              <div class="text-base md:text-lg font-black tabular-nums text-white mt-0.5">۷٬۷۲۹ <span class="text-[10px] text-slate-400 font-normal">هزار ت</span></div>
+              <div class="text-[11px] text-rose-400 font-bold mt-1">▼ ۰.۴٪ هفتگی</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="h-1.5 hazard-accent w-full"></div>
+  </section>
+
+  <!-- PRODUCT CATEGORIES SECTION -->
+  <section id="categories" class="max-w-[1400px] mx-auto px-4 md:px-8 pt-12 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <div class="text-xs font-black text-zagros flex items-center gap-1.5">
+          <i data-lucide="grid-2x2" class="w-4 h-4"></i> دسته‌بندی محصولات
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-forge-900 mt-1">انتخاب بر اساس سطح مقطع مهندسی</h2>
+      </div>
+      <span class="text-xs text-steel-500 font-medium">برای فیلتر تابلوی قیمت روی هر دسته بزنید</span>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4" id="cat-grid">
+      <button data-cat="all" class="cat-card active bg-white border border-steel-200 rounded-2xl p-4 text-right cursor-pointer shadow-sm">
+        <div class="cat-icon-box w-11 h-11 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center mb-3 text-forge-900">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div class="font-black text-sm">همه مقاطع</div>
+        <div class="cat-sub text-[11px] text-steel-500 mt-0.5 tabular-nums">۸ محصول موجود</div>
+      </button>
+
+      <button data-cat="rebar" class="cat-card bg-white border border-steel-200 rounded-2xl p-4 text-right cursor-pointer shadow-sm">
+        <div class="cat-icon-box w-11 h-11 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center mb-3 text-forge-900">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor">
+            <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="font-black text-sm">میلگرد آجدار</div>
+        <div class="cat-sub text-[11px] text-steel-500 mt-0.5 tabular-nums">از ۲۹٬۴۰۰ ت/ک‌گ</div>
+      </button>
+
+      <button data-cat="beam" class="cat-card bg-white border border-steel-200 rounded-2xl p-4 text-right cursor-pointer shadow-sm">
+        <div class="cat-icon-box w-11 h-11 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center mb-3 text-forge-900">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor">
+            <path d="M4 3h16v3.5h-6.2v11H20V21H4v-3.5h6.2v-11H4V3z"/>
+          </svg>
+        </div>
+        <div class="font-black text-sm">تیرآهن IPE</div>
+        <div class="cat-sub text-[11px] text-steel-500 mt-0.5 tabular-nums">ذوب‌آهن و سبک</div>
+      </button>
+
+      <button data-cat="profile" class="cat-card bg-white border border-steel-200 rounded-2xl p-4 text-right cursor-pointer shadow-sm">
+        <div class="cat-icon-box w-11 h-11 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center mb-3 text-forge-900">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3">
+            <rect x="4" y="4" width="16" height="16" rx="1.5"/>
+          </svg>
+        </div>
+        <div class="font-black text-sm">قوطی و پروفیل</div>
+        <div class="cat-sub text-[11px] text-steel-500 mt-0.5 tabular-nums">ساختمانی و صنعتی</div>
+      </button>
+
+      <button data-cat="angle" class="cat-card bg-white border border-steel-200 rounded-2xl p-4 text-right cursor-pointer shadow-sm col-span-2 md:col-span-1">
+        <div class="cat-icon-box w-11 h-11 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center mb-3 text-forge-900">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor">
+            <path d="M4 3h5v13h12v5H4V3z"/>
+          </svg>
+        </div>
+        <div class="font-black text-sm">نبشی و ناودانی</div>
+        <div class="cat-sub text-[11px] text-steel-500 mt-0.5 tabular-nums">فابریک و پرسی</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFERS / FLASH DEALS -->
+  <section id="deals" class="max-w-[1400px] mx-auto px-4 md:px-8 py-8">
+    <div class="deals-bg rounded-3xl p-5 sm:p-7 md:p-9 text-white border border-zagros/40 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zagros-bright/20 border border-zagros-bright/40 text-rose-200 text-xs font-black mb-2">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i> پیشنهاد ویژه انبار زاگرس
+          </div>
+          <h2 class="text-2xl md:text-3xl font-black">فروش شگفت‌انگیز با تناژ محدود</h2>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="flex items-center gap-2 bg-black/40 border border-white/10 rounded-2xl px-4 py-2.5 self-start md:self-auto">
+          <span class="text-xs text-slate-400 font-bold ml-1">مهلت باقی‌مانده:</span>
+          <div class="flex items-center gap-1.5 tabular-nums font-black text-sm md:text-base" dir="ltr">
+            <span id="deal-h" class="bg-zagros text-white px-2 py-1 rounded-lg min-w-[34px] text-center">04</span>:
+            <span id="deal-m" class="bg-zagros text-white px-2 py-1 rounded-lg min-w-[34px] text-center">32</span>:
+            <span id="deal-s" class="bg-amber-500 text-forge-950 px-2 py-1 rounded-lg min-w-[34px] text-center">19</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS SECTION -->
+  <section id="bestsellers" class="max-w-[1400px] mx-auto px-4 md:px-8 py-10">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-xs font-black text-amber-600 flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4"></i> انتخاب اول سازندگان کرمانشاه
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-forge-900 mt-1">محصولات پرفروش هفته</h2>
+      </div>
+      <a href="#prices" class="text-xs font-black text-zagros hover:underline flex items-center gap-1">
+        مشاهده همه <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+    <div id="bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- LIVE PRICE BOARD (RESPONSIVE CARDS ON MOBILE + SWITCHABLE TIMEFRAMES) -->
+  <section id="prices" class="max-w-[1400px] mx-auto px-4 md:px-8 py-10 md:py-14">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+      <div>
+        <div class="text-xs font-black text-zagros flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-zagros"></span>
+          تابلوی معاملاتی زنده
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-forge-900 mt-1">قیمت روز آهن‌آلات تحویل کرمانشاه</h2>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <!-- Switchable Timeframe Segmented Control -->
+        <div class="bg-white border border-steel-200 p-1 rounded-xl inline-flex items-center gap-1 overflow-x-auto no-scrollbar shadow-xs" id="tf-tabs">
+          <button data-tf="7d" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-black bg-forge-900 text-white cursor-pointer shrink-0 transition-all">۷ روزه</button>
+          <button data-tf="1m" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-steel-500 hover:text-forge-900 cursor-pointer shrink-0 transition-all">۱ ماهه</button>
+          <button data-tf="3m" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-steel-500 hover:text-forge-900 cursor-pointer shrink-0 transition-all">۳ ماهه</button>
+          <button data-tf="6m" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-steel-500 hover:text-forge-900 cursor-pointer shrink-0 transition-all">۶ ماهه</button>
+          <button data-tf="1y" class="tf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-steel-500 hover:text-forge-900 cursor-pointer shrink-0 transition-all">۱ ساله</button>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-steel-500 absolute right-3 top-1/2 -translate-y-1/2"></i>
+          <input id="table-search" type="text" placeholder="فیلتر مقطع یا برند..." oninput="handleSearch(this.value)" class="pr-9 pl-3 py-2 rounded-xl border border-steel-200 bg-white text-sm focus:outline-none focus:border-zagros w-full sm:w-48" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Table (hidden on mobile, ZERO sideways scroll) -->
+    <div class="hidden md:block bg-white border border-steel-200 rounded-2xl shadow-sm overflow-hidden">
+      <table class="w-full text-right border-collapse">
+        <thead>
+          <tr class="bg-steel-50 border-b border-steel-200 text-xs font-bold text-steel-500">
+            <th class="py-3.5 px-5">مقطع و سایز</th>
+            <th class="py-3.5 px-3">کارخانه</th>
+            <th class="py-3.5 px-3">وزن شاخه</th>
+            <th class="py-3.5 px-3" id="th-trend-label">روند ۷ روزه</th>
+            <th class="py-3.5 px-3">قیمت کیلو (تومان)</th>
+            <th class="py-3.5 px-3">قیمت شاخه (تومان)</th>
+            <th class="py-3.5 px-5 text-left">ثبت در سبد</th>
+          </tr>
+        </thead>
+        <tbody id="price-tbody" class="divide-y divide-steel-100 text-sm"></tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Card List (visible on < 768px, NO horizontal scroll!) -->
+    <div id="price-mobile-cards" class="md:hidden space-y-3"></div>
+  </section>
+
+  <!-- INTERACTIVE TRUCK LOAD & TONNAGE CALCULATOR -->
+  <section id="calculator" class="bg-forge-950 text-white py-14 md:py-20 border-y border-white/10">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-6 bg-forge-900 border border-white/10 rounded-3xl p-6 md:p-9 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-zagros/20 border border-zagros/40 text-rose-300 text-xs font-bold mb-4">ابزار مهندسی بارگیری</span>
+            <h2 class="text-2xl md:text-3xl font-black mb-2">محاسبه‌گر وزن و انتخاب خودروی حمل</h2>
+            <p class="text-sm text-slate-400 mb-7">تعداد شاخه را تغییر دهید تا ببینید بار شما در کدام خودرو جای می‌گیرد و چقدر ظرفیت خالی دارد.</p>
+
+            <div class="space-y-6">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-2">مقطع مورد نظر</label>
+                <select id="calc-select" onchange="updateCalc()" class="w-full px-4 py-3.5 rounded-xl bg-forge-950 border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-zagros-bright cursor-pointer"></select>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-3">
+                  <label class="text-xs font-bold text-slate-300">تعداد شاخه</label>
+                  <span id="calc-qty-badge" class="tabular-nums bg-zagros text-white px-3 py-1 rounded-lg text-sm font-black">۶۰ شاخه</span>
+                </div>
+                <input type="range" id="calc-range" min="1" max="400" value="60" oninput="updateCalc()" class="steel-slider" />
+                <div class="flex justify-between text-[11px] text-slate-500 tabular-nums mt-2">
+                  <span>۱ شاخه</span><span>۱۰۰</span><span>۲۰۰</span><span>۳۰۰</span><span>۴۰۰</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="addCalcToCart()" class="mt-7 w-full py-4 rounded-xl bg-zagros hover:bg-zagros-bright text-white text-sm font-black shadow-lg transition-colors cursor-pointer flex items-center justify-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> افزودن دقیق این بار به سبد خرید
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 bg-gradient-to-br from-forge-800 to-forge-900 border border-white/10 rounded-3xl p-6 md:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+              <div>
+                <div class="text-xs text-slate-400">ناوگان پیشنهادی</div>
+                <div id="truck-name" class="text-xl md:text-2xl font-black text-amber-400 mt-0.5">نیسان (ظرفیت ۲ تن)</div>
+              </div>
+              <div id="truck-pct-pill" class="px-3 py-1.5 rounded-xl bg-white/10 text-sm font-black tabular-nums">۴۴٪ ظرفیت</div>
+            </div>
+
+            <div class="bg-forge-950/80 border border-white/10 rounded-2xl p-4 mb-5">
+              <svg viewBox="0 0 420 120" class="w-full h-28 md:h-32">
+                <line x1="10" y1="104" x2="410" y2="104" stroke="#334155" stroke-width="2" stroke-dasharray="10 6"/>
+                <rect x="45" y="72" width="245" height="10" rx="3" fill="#475569"/>
+                <rect id="truck-cargo" x="52" y="42" width="110" height="30" rx="4" fill="#E11D48"/>
+                <g opacity="0.35" stroke="#FFFFFF" stroke-width="1.5">
+                  <line x1="56" y1="50" x2="280" y2="50"/><line x1="56" y1="60" x2="280" y2="60"/>
+                </g>
+                <path d="M294,40 H348 L368,62 V82 H294 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <path d="M322,46 H344 L359,62 H322 Z" fill="#38BDF8" opacity="0.65"/>
+                <circle cx="95" cy="92" r="12" fill="#0F172A" stroke="#94A3B8" stroke-width="3.5"/>
+                <circle cx="130" cy="92" r="12" fill="#0F172A" stroke="#94A3B8" stroke-width="3.5"/>
+                <circle cx="332" cy="92" r="12" fill="#0F172A" stroke="#94A3B8" stroke-width="3.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 md:gap-4">
+            <div class="bg-forge-950/70 border border-white/10 rounded-2xl p-4">
+              <div class="text-xs text-slate-400">وزن کل بار</div>
+              <div id="calc-weight-out" class="text-xl md:text-3xl font-black tabular-nums text-white mt-1">۸۷۱ <span class="text-xs text-slate-400 font-normal">ک‌گ</span></div>
+            </div>
+            <div class="bg-forge-950/70 border border-white/10 rounded-2xl p-4">
+              <div class="text-xs text-slate-400">مبلغ تقریبی کالا</div>
+              <div id="calc-price-out" class="text-lg md:text-2xl font-black tabular-nums text-emerald-400 mt-1">۲۶٬۰۰۵٬۰۰۰ <span class="text-[11px] text-slate-400 font-normal">ت</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING ARTICLES SECTION -->
+  <section id="articles" class="max-w-[1400px] mx-auto px-4 md:px-8 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <div>
+        <div class="text-xs font-black text-zagros flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i> مجله مهندسی زاگرس آهن
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-forge-900 mt-1">مقالات و راهنمای تخصصی خرید فولاد</h2>
+      </div>
+      <span class="text-xs text-steel-500 font-medium">منبع دانش برای چت‌بات هوشمند RAG</span>
+    </div>
+    <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- DIRECT ORDER FORM SECTION (Mobile-First Premium App Experience) -->
+  <section id="order" class="max-w-5xl mx-auto px-3 sm:px-4 md:px-8 pb-20 scroll-mt-20">
+    <div class="bg-white border border-steel-200 rounded-[28px] overflow-hidden shadow-[0_20px_60px_rgba(15,23,42,0.12)]">
+      <!-- Forged-steel glowing header band -->
+      <div class="relative bg-gradient-to-bl from-forge-950 via-forge-900 to-forge-950 text-white px-5 sm:px-8 md:px-11 pt-7 pb-6 overflow-hidden">
+        <div class="h-[3px] w-full bg-gradient-to-l from-zagros via-amber-400 to-zagros-bright absolute top-0 inset-x-0"></div>
+        <div class="pointer-events-none absolute -top-16 -left-16 w-48 h-48 rounded-full bg-zagros/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-16 -right-10 w-44 h-44 rounded-full bg-amber-400/15 blur-3xl"></div>
+
+        <div class="relative text-center">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-[11px] font-black">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+            ثبت سفارش مستقیم • بدون سبد خرید
+          </span>
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-black mt-3 leading-snug">
+            فرم ثبت سفارش و <span class="bg-gradient-to-l from-amber-300 to-zagros-bright bg-clip-text text-transparent">استعلام قیمت لحظه‌ای</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl mx-auto leading-6">
+            مشخصات و لیست مقاطع مورد نیازتان را ثبت کنید؛ کارشناسان فروش قیمت روز را تایید و پیش‌فاکتور نهایی را برایتان ارسال می‌کنند.
+          </p>
+
+          <!-- 3-Step Visual Workflow -->
+          <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3 text-center">
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-2 py-2.5 sm:py-3">
+              <div class="w-6 h-6 sm:w-7 sm:h-7 mx-auto rounded-full bg-gradient-to-br from-zagros-bright to-amber-400 text-forge-950 text-[11px] sm:text-xs font-black flex items-center justify-center mb-1.5">۱</div>
+              <div class="text-[10px] sm:text-xs font-bold text-white leading-tight">ثبت فرم سفارش</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-2 py-2.5 sm:py-3">
+              <div class="w-6 h-6 sm:w-7 sm:h-7 mx-auto rounded-full bg-white/15 text-amber-300 text-[11px] sm:text-xs font-black flex items-center justify-center mb-1.5">۲</div>
+              <div class="text-[10px] sm:text-xs font-bold text-slate-200 leading-tight">تایید قیمت و پیش‌فاکتور</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-2 py-2.5 sm:py-3">
+              <div class="w-6 h-6 sm:w-7 sm:h-7 mx-auto rounded-full bg-white/15 text-emerald-300 text-[11px] sm:text-xs font-black flex items-center justify-center mb-1.5">۳</div>
+              <div class="text-[10px] sm:text-xs font-bold text-slate-200 leading-tight">تسویه و ارسال بار</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-4 sm:p-7 md:p-10">
+        <!-- Market volatility notice -->
+        <div class="mb-6 flex items-start gap-2.5 rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-[11px] sm:text-xs text-amber-900 leading-6">
+          <div class="w-7 h-7 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </div>
+          <span><strong>توجه به نوسان شدید بازار:</strong> مبالغ نمایش‌داده‌شده برآورد اولیه هستند و قیمت نهایی پس از بررسی و <strong>تایید کارشناس فروش</strong> در پیش‌فاکتور ارسالی مشخص می‌شود.</span>
+        </div>
+
+        <form id="direct-order-form" onsubmit="submitOrder(event)" class="space-y-5">
+          <!-- Contact info -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+            <div>
+              <label for="order-name" class="block text-xs font-black mb-1.5 text-forge-900">نام و نام خانوادگی <span class="text-zagros">*</span></label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-steel-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="order-name" type="text" required placeholder="مثلاً: رضا محمدی" class="w-full pr-10 pl-4 py-3.5 rounded-2xl bg-steel-50 border border-steel-200 text-base sm:text-sm font-semibold focus:outline-none focus:bg-white focus:border-zagros focus:ring-4 focus:ring-zagros/10 transition-all" />
+              </div>
+            </div>
+            <div>
+              <label for="order-phone" class="block text-xs font-black mb-1.5 text-forge-900">شماره تماس <span class="text-zagros">*</span></label>
+              <div class="relative">
+                <i data-lucide="phone" class="w-4 h-4 text-steel-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="order-phone" type="tel" required inputmode="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" class="w-full pr-10 pl-4 py-3.5 rounded-2xl bg-steel-50 border border-steel-200 text-base sm:text-sm font-semibold tabular-nums focus:outline-none focus:bg-white focus:border-zagros focus:ring-4 focus:ring-zagros/10 transition-all" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Product List & Quantities -->
+          <div class="rounded-[22px] bg-gradient-to-b from-steel-50 to-slate-100/70 border border-steel-200 p-3.5 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs sm:text-sm font-black text-forge-900 flex items-center gap-1.5">
+                <span class="w-7 h-7 rounded-xl bg-zagros/10 text-zagros flex items-center justify-center">
+                  <i data-lucide="package" class="w-4 h-4"></i>
+                </span>
+                <span>محصولات و مقدار <span class="text-zagros">*</span></span>
+              </label>
+              <button type="button" onclick="addOrderRow()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-forge-900 hover:bg-zagros text-white text-[11px] sm:text-xs font-black transition-all active:scale-95 cursor-pointer shadow-sm">
+                <span>+ افزودن محصول</span>
+              </button>
+            </div>
+            <div id="order-items-container" class="space-y-2.5"></div>
+            <div id="order-summary-bar" class="pt-3 border-t border-steel-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Delivery address -->
+          <div>
+            <label for="order-address" class="block text-xs font-black mb-1.5 text-forge-900">محل تخلیه بار <span class="text-zagros">*</span></label>
+            <div class="relative">
+              <i data-lucide="map-pin" class="w-4 h-4 text-steel-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="order-address" type="text" required placeholder="کرمانشاه، شهرک الهیه، پروژه نبش کوچه ۳" class="w-full pr-10 pl-4 py-3.5 rounded-2xl bg-steel-50 border border-steel-200 text-base sm:text-sm font-semibold focus:outline-none focus:bg-white focus:border-zagros focus:ring-4 focus:ring-zagros/10 transition-all" />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1">
+            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-l from-zagros via-zagros-bright to-amber-500 hover:brightness-110 active:scale-[0.99] text-white text-sm sm:text-base font-black shadow-[0_12px_28px_rgba(225,29,72,0.35)] transition-all cursor-pointer flex items-center justify-center gap-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              <span>ثبت درخواست و ارسال برای کارشناس فروش</span>
+            </button>
+            <p class="text-center text-[11px] text-steel-500 mt-3 font-medium">
+              پاسخ‌گویی سریع از انبار کرمانشاه • بدون نیاز به پرداخت آنلاین در این مرحله
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" class="bg-steel-50 border-t border-steel-200 py-14 md:py-16 scroll-mt-20">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zagros/10 text-zagros text-xs font-black">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            درباره زاگرس آهن
+          </span>
+          <h2 class="text-2xl md:text-3xl font-black text-forge-950 leading-snug">
+            تامین هوشمند و مستقیم آهن‌آلات ساختمانی در کرمانشاه
+          </h2>
+          <p class="text-sm md:text-base text-steel-600 leading-8">
+            مجموعه <b>زاگرس آهن</b> با تکیه بر تجربه اجرایی در پروژه‌های عمرانی و ارتباط مستقیم با کارخانه‌های معتبر کشور، امکان استعلام لحظه‌ای قیمت، محاسبه دقیق وزن و بارگیری و ارسال سریع به محل پروژه را برای کارفرمایان، پیمانکاران و سازندگان فراهم کرده است.
+          </p>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="bg-white border border-steel-200 rounded-2xl p-4 shadow-xs">
+            <i data-lucide="factory" class="w-5 h-5 text-zagros mb-2"></i>
+            <div class="text-sm font-black text-forge-950">تامین مستقیم</div>
+            <div class="text-xs text-steel-500 mt-1">ارسال از انبار مرکزی کرمانشاه و کارخانه</div>
+          </div>
+          <div class="bg-white border border-steel-200 rounded-2xl p-4 shadow-xs">
+            <i data-lucide="scale" class="w-5 h-5 text-amber-500 mb-2"></i>
+            <div class="text-sm font-black text-forge-950">ضمانت وزن و کیفیت</div>
+            <div class="text-xs text-steel-500 mt-1">تحویل با باسکول دقیق و فاکتور رسمی</div>
+          </div>
+          <div class="bg-white border border-steel-200 rounded-2xl p-4 shadow-xs">
+            <i data-lucide="cpu" class="w-5 h-5 text-emerald-600 mb-2"></i>
+            <div class="text-sm font-black text-forge-950">ابزارهای هوشمند</div>
+            <div class="text-xs text-steel-500 mt-1">محاسبه‌گر بار و دستیار تخصصی RAG</div>
+          </div>
+          <div class="bg-white border border-steel-200 rounded-2xl p-4 shadow-xs">
+            <i data-lucide="truck" class="w-5 h-5 text-slate-700 mb-2"></i>
+            <div class="text-sm font-black text-forge-950">ارسال سریع</div>
+            <div class="text-xs text-steel-500 mt-1">ناوگان نیسان، خاور، تک و جفت</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US SECTION -->
+  <section id="contact" class="bg-forge-900 text-white py-14 md:py-16 border-t border-white/10 scroll-mt-20">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-black">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+            تماس با ما
+          </span>
+          <h2 class="text-2xl md:text-3xl font-black mt-3">همیشه پاسخگوی استعلام و مشاوره شما هستیم</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="tel:08330000000" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-forge-950 font-black text-sm transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            تماس تلفنی
+          </a>
+          <a href="#order" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zagros hover:bg-zagros-bright text-white font-black text-sm transition-colors">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            ثبت سفارش آنلاین
+          </a>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-amber-300 font-black text-sm mb-2">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            شماره تماس مستقیم
+          </div>
+          <a href="tel:08330000000" class="text-lg font-black tabular-nums hover:text-amber-300 transition-colors">۰۸۳-۳۰۰۰-۰۰۰۰</a>
+          <p class="text-xs text-slate-400 mt-1">استعلام قیمت لحظه‌ای و صدور پیش‌فاکتور</p>
+        </div>
+        <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-emerald-400 font-black text-sm mb-2">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            نشانی انبار مرکزی
+          </div>
+          <div class="text-sm font-bold text-white">کرمانشاه، انبار مرکزی زاگرس آهن</div>
+          <p class="text-xs text-slate-400 mt-1">امکان بازدید حضوری و بارگیری مستقیم</p>
+        </div>
+        <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-rose-400 font-black text-sm mb-2">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            ساعات کاری
+          </div>
+          <div class="text-sm font-bold text-white">شنبه تا پنج‌شنبه: ۸:۰۰ تا ۱۸:۰۰</div>
+          <p class="text-xs text-slate-400 mt-1">پاسخگویی آنلاین از طریق چت هوشمند RAG</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (Desktop only; mobile uses bottom navigation bar) -->
+  <footer class="hidden md:block bg-forge-950 text-slate-400 py-8 border-t border-white/10">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="font-black text-white text-sm">زاگرس آهن</span>
+        <span>•</span>
+        <span>کرمانشاه — تامین و فروش تخصصی آهن‌آلات ساختمانی</span>
+      </div>
+      <div class="tabular-nums">© ۱۴۰۵ زاگرس آهن</div>
+    </div>
+  </footer>
+
+  <!-- MOBILE WEB-APP BOTTOM NAVIGATION BAR -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-forge-950/95 backdrop-blur-xl border-t border-white/10 px-2 pb-safe">
+    <div class="grid grid-cols-5 h-16 items-center text-[10px] font-bold text-slate-400">
+      <a href="#top" class="flex flex-col items-center justify-center gap-1 hover:text-white active:text-amber-400">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>خانه</span>
+      </a>
+      <a href="#categories" class="flex flex-col items-center justify-center gap-1 hover:text-white active:text-amber-400">
+        <i data-lucide="grid-2x2" class="w-5 h-5"></i>
+        <span>دسته‌ها</span>
+      </a>
+      <button onclick="toggleRagChat(true)" class="flex flex-col items-center justify-center gap-0.5 -mt-5 cursor-pointer">
+        <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-zagros-bright via-zagros to-amber-500 text-white shadow-lg shadow-zagros/50 flex items-center justify-center border-2 border-forge-950">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </span>
+        <span class="text-amber-300 font-black">چت RAG</span>
+      </button>
+      <a href="#prices" class="flex flex-col items-center justify-center gap-1 hover:text-white active:text-amber-400">
+        <i data-lucide="trending-up" class="w-5 h-5"></i>
+        <span>قیمت روز</span>
+      </a>
+      <a href="#order" class="relative flex flex-col items-center justify-center gap-1 text-amber-300 font-black hover:text-white">
+        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+        <span>ثبت سفارش</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- FLOATING RAG CHATBOT BUTTON (Desktop) -->
+  <button onclick="toggleRagChat(true)" class="hidden md:flex fixed bottom-6 left-6 z-40 items-center gap-2.5 px-4 py-3 rounded-2xl bg-forge-900 hover:bg-zagros text-white border border-white/15 shadow-2xl shadow-black/40 transition-all cursor-pointer group">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+    <i data-lucide="bot" class="w-5 h-5 text-amber-300 group-hover:scale-110 transition-transform"></i>
+    <span class="text-xs font-black">دستیار هوشمند RAG</span>
+  </button>
+
+  <!-- RAG CHATBOT PANEL -->
+  <div id="rag-panel" class="fixed bottom-0 sm:bottom-6 left-0 sm:left-6 z-50 w-full sm:w-[400px] h-[82vh] sm:h-[560px] bg-white sm:rounded-3xl rounded-t-3xl shadow-2xl border border-steel-200 hidden flex-col overflow-hidden">
+    <div class="bg-forge-950 text-white p-4 flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-zagros-bright to-amber-500 flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="text-sm font-black">چت‌بات RAG زاگرس آهن</div>
+          <div class="text-[10px] text-emerald-400 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متصل به قیمت زنده و پایگاه دانش فولاد
+          </div>
+        </div>
+      </div>
+      <button onclick="toggleRagChat(false)" class="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div id="rag-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-steel-50 text-sm"></div>
+
+    <!-- Quick RAG Prompts -->
+    <div class="px-3 py-2 bg-white border-t border-steel-100 flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button onclick="askRag('قیمت میلگرد ۱۴ چنده؟')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-steel-100 hover:bg-zagros hover:text-white text-[11px] font-bold cursor-pointer transition-colors">قیمت میلگرد ۱۴</button>
+      <button onclick="askRag('تفاوت میلگرد A2 و A3 چیه؟')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-steel-100 hover:bg-zagros hover:text-white text-[11px] font-bold cursor-pointer transition-colors">تفاوت A2 و A3</button>
+      <button onclick="askRag('پیشنهاد ویژه چی دارید؟')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-steel-100 hover:bg-zagros hover:text-white text-[11px] font-bold cursor-pointer transition-colors">پیشنهاد ویژه</button>
+      <button onclick="askRag('۱۰۰ شاخه میلگرد ۱۴ چه ماشینی میخواد؟')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-steel-100 hover:bg-zagros hover:text-white text-[11px] font-bold cursor-pointer transition-colors">محاسبه خودرو</button>
+    </div>
+
+    <form onsubmit="handleRagSubmit(event)" class="p-3 bg-white border-t border-steel-200 flex gap-2">
+      <input id="rag-input" type="text" placeholder="سوال قیمت، وزن یا فنی بپرسید..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-steel-50 border border-steel-200 text-xs focus:outline-none focus:border-zagros" />
+      <button type="submit" class="px-4 py-2.5 rounded-xl bg-zagros hover:bg-zagros-bright text-white text-xs font-black cursor-pointer">ارسال</button>
+    </form>
+  </div>
+
+  <!-- ARTICLE READER MODAL -->
+  <div id="article-modal" class="fixed inset-0 bg-forge-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-steel-200 pb-4 mb-5">
+        <div>
+          <span id="art-m-cat" class="text-[11px] font-black text-zagros"></span>
+          <h3 id="art-m-title" class="text-xl md:text-2xl font-black text-forge-900 mt-1"></h3>
+        </div>
+        <button onclick="closeArticle()" class="p-1.5 rounded-lg hover:bg-steel-100 cursor-pointer shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="art-m-body" class="text-sm text-steel-700 leading-8 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- PRO-FORMA INVOICE MODAL -->
+  <div id="invoice-modal" class="fixed inset-0 bg-forge-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-steel-200 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <img src="photo_1798480922700.webp" alt="" class="w-10 h-10 rounded-lg border border-steel-200" />
+          <div>
+            <div class="text-lg font-black text-forge-900">پیش‌فاکتور زاگرس آهن</div>
+            <div class="text-xs text-steel-500 tabular-nums">تاریخ صدور: امروز • اعتبار قیمت: ۲ ساعت</div>
+          </div>
+        </div>
+        <button onclick="closeInvoiceModal()" class="p-1.5 rounded-lg hover:bg-steel-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="invoice-content" class="text-sm"></div>
+      <div class="mt-6 flex flex-wrap gap-3 justify-end">
+        <button onclick="copyInvoiceText()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black cursor-pointer">کپی متن برای واتساپ</button>
+        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-forge-900 hover:bg-zagros text-white text-xs font-black cursor-pointer">چاپ / ذخیره PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 bg-forge-900 text-white px-5 py-3 rounded-xl text-xs font-bold shadow-2xl border border-white/10 translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
+
+  <script>
+    const tfLabels = {
+      '7d': 'روند ۷ روزه',
+      '1m': 'روند ۱ ماهه',
+      '3m': 'روند ۳ ماهه',
+      '6m': 'روند ۶ ماهه',
+      '1y': 'روند ۱ ساله'
+    };
+
+    const products = [
+      {
+        id: 1, cat: 'rebar', bestSeller: true, badge: 'پرفروش‌ترین', name: 'میلگرد ۱۴ آجدار A3', brand: 'ذوب‌آهن اصفهان', unitWeight: 14.52, priceKg: 29850,
+        trends: {
+          '7d': { arr: [28900, 29100, 29050, 29400, 29600, 29700, 29850], ch: '+0.8%', up: true },
+          '1m': { arr: [28400, 28650, 28900, 29100, 29350, 29600, 29850], ch: '+5.1%', up: true },
+          '3m': { arr: [27200, 27900, 27600, 28400, 28900, 29400, 29850], ch: '+9.7%', up: true },
+          '6m': { arr: [26100, 26800, 27500, 27200, 28400, 29200, 29850], ch: '+14.4%', up: true },
+          '1y': { arr: [23500, 24800, 25900, 26700, 27800, 28900, 29850], ch: '+27.0%', up: true }
+        }
+      },
+      {
+        id: 2, cat: 'rebar', bestSeller: true, badge: 'پرفروش', name: 'میلگرد ۱۶ آجدار A3', brand: 'آناهیتا گیلان', unitWeight: 18.96, priceKg: 29400,
+        trends: {
+          '7d': { arr: [28900, 29000, 29150, 29100, 29250, 29300, 29400], ch: '+0.3%', up: true },
+          '1m': { arr: [28300, 28500, 28400, 28750, 29000, 29200, 29400], ch: '+3.9%', up: true },
+          '3m': { arr: [27500, 27800, 28100, 28000, 28600, 29000, 29400], ch: '+6.9%', up: true },
+          '6m': { arr: [26400, 26900, 27300, 27700, 28200, 28900, 29400], ch: '+11.4%', up: true },
+          '1y': { arr: [24100, 25200, 25800, 26400, 27500, 28600, 29400], ch: '+22.0%', up: true }
+        }
+      },
+      {
+        id: 3, cat: 'rebar', bestSeller: false, name: 'میلگرد ۱۲ آجدار A3', brand: 'زاگرس / میانه', unitWeight: 10.65, priceKg: 29950,
+        trends: {
+          '7d': { arr: [29800, 29900, 29750, 29850, 29900, 29950, 29950], ch: '0.0%', up: null },
+          '1m': { arr: [29200, 29350, 29500, 29400, 29600, 29800, 29950], ch: '+2.6%', up: true },
+          '3m': { arr: [28400, 28700, 29000, 28900, 29300, 29700, 29950], ch: '+5.5%', up: true },
+          '6m': { arr: [27100, 27800, 28200, 28600, 29000, 29500, 29950], ch: '+10.5%', up: true },
+          '1y': { arr: [24900, 26100, 26900, 27500, 28400, 29200, 29950], ch: '+20.3%', up: true }
+        }
+      },
+      {
+        id: 4, cat: 'rebar', bestSeller: false, name: 'میلگرد ۱۰ آجدار A2', brand: 'میانه', unitWeight: 7.40, priceKg: 30100,
+        trends: {
+          '7d': { arr: [29600, 29750, 29800, 29900, 30000, 30050, 30100], ch: '+0.5%', up: true },
+          '1m': { arr: [29400, 29500, 29650, 29700, 29850, 30000, 30100], ch: '+2.4%', up: true },
+          '3m': { arr: [28700, 29000, 29100, 29300, 29600, 29850, 30100], ch: '+4.9%', up: true },
+          '6m': { arr: [27600, 28100, 28400, 28900, 29300, 29700, 30100], ch: '+9.1%', up: true },
+          '1y': { arr: [25200, 26400, 27100, 27900, 28800, 29400, 30100], ch: '+19.4%', up: true }
+        }
+      },
+      {
+        id: 5, cat: 'beam', bestSeller: true, badge: 'انتخاب مهندسان', name: 'تیرآهن ۱۸ سبک IPE', brand: 'ذوب‌آهن اصفهان', unitWeight: 226, priceKg: 34200,
+        trends: {
+          '7d': { arr: [34600, 34500, 34550, 34400, 34350, 34300, 34200], ch: '-0.4%', up: false },
+          '1m': { arr: [35100, 34900, 34800, 34650, 34500, 34350, 34200], ch: '-2.6%', up: false },
+          '3m': { arr: [33800, 34400, 34900, 34700, 34500, 34350, 34200], ch: '+1.2%', up: true },
+          '6m': { arr: [31900, 32500, 33100, 33600, 34100, 34400, 34200], ch: '+7.2%', up: true },
+          '1y': { arr: [28900, 30100, 31200, 32400, 33100, 33900, 34200], ch: '+18.3%', up: true }
+        }
+      },
+      {
+        id: 6, cat: 'beam', bestSeller: false, name: 'تیرآهن ۱۴ استاندارد', brand: 'ذوب‌آهن اصفهان', unitWeight: 155, priceKg: 33600,
+        trends: {
+          '7d': { arr: [33200, 33300, 33250, 33400, 33450, 33500, 33600], ch: '+0.5%', up: true },
+          '1m': { arr: [32900, 33050, 33150, 33250, 33400, 33500, 33600], ch: '+2.1%', up: true },
+          '3m': { arr: [32100, 32400, 32700, 32900, 33150, 33400, 33600], ch: '+4.7%', up: true },
+          '6m': { arr: [30800, 31400, 31900, 32300, 32800, 33200, 33600], ch: '+9.1%', up: true },
+          '1y': { arr: [27900, 29000, 30100, 31100, 32000, 32900, 33600], ch: '+20.4%', up: true }
+        }
+      },
+      {
+        id: 7, cat: 'profile', bestSeller: true, badge: 'موجود انبار', name: 'پروفیل ۴۰×۴۰ ضخامت ۲', brand: 'جهان فولاد', unitWeight: 14.4, priceKg: 44200,
+        trends: {
+          '7d': { arr: [44200, 44150, 44200, 44250, 44200, 44200, 44200], ch: '0.0%', up: null },
+          '1m': { arr: [44800, 44650, 44500, 44400, 44300, 44250, 44200], ch: '-1.3%', up: false },
+          '3m': { arr: [43100, 43600, 44000, 44500, 44400, 44300, 44200], ch: '+2.6%', up: true },
+          '6m': { arr: [41200, 41900, 42500, 43200, 43800, 44100, 44200], ch: '+7.3%', up: true },
+          '1y': { arr: [37500, 38900, 40100, 41400, 42600, 43600, 44200], ch: '+17.9%', up: true }
+        }
+      },
+      {
+        id: 8, cat: 'angle', bestSeller: false, name: 'نبشی ۴۰×۴۰ ضخامت ۴', brand: 'ناب تبریز', unitWeight: 14.5, priceKg: 32700,
+        trends: {
+          '7d': { arr: [32100, 32200, 32300, 32350, 32500, 32600, 32700], ch: '+1.1%', up: true },
+          '1m': { arr: [31800, 31950, 32100, 32200, 32400, 32550, 32700], ch: '+2.8%', up: true },
+          '3m': { arr: [30900, 31300, 31600, 31900, 32150, 32450, 32700], ch: '+5.8%', up: true },
+          '6m': { arr: [29800, 30400, 30900, 31300, 31800, 32300, 32700], ch: '+9.7%', up: true },
+          '1y': { arr: [26900, 28100, 29000, 30100, 31000, 31900, 32700], ch: '+21.6%', up: true }
+        }
+      }
+    ];
+
+    const specialDeals = [
+      { id: 1, title: 'پکیج ویژه میلگرد ۱۴ ذوب‌آهن', off: '۴٪ تخفیف', oldPrice: 31100, newPrice: 29850, soldPct: 78, note: 'تحویل فوری از انبار کرمانشاه' },
+      { id: 5, title: 'تیرآهن ۱۸ سبک IPE (شاخه‌ای)', off: '۳.۵٪ تخفیف', oldPrice: 35450, newPrice: 34200, soldPct: 62, note: 'مناسب پروژه‌های سقف و اسکلت' },
+      { id: 7, title: 'باندل قوطی ۴۰×۴۰ ضخامت ۲', off: '۲.۸٪ تخفیف', oldPrice: 45500, newPrice: 44200, soldPct: 84, note: 'تخفیف نقدی برای خرید بالای ۲ تن' }
+    ];
+
+    const articles = [
+      {
+        id: 'a1', cat: 'دانشنامه فنی', read: '۴ دقیقه', title: 'تفاوت میلگرد A2 و A3 و کاربرد هرکدام در سازه',
+        excerpt: 'چه زمانی برای خاموت از A2 استفاده کنیم و چرا میلگرد A3 گزینه اصلی آرماتوربندی طولی است؟',
+        keywords: ['a2', 'a3', 'آجدار', 'خاموت', 'تفاوت'],
+        body: `<p><strong>میلگرد A2</strong> با آج مارپیچ، تنش تسلیم ۳۴۰ مگاپاسکال و مقاومت کششی ۵۰۰ مگاپاسکال دارد. این میلگرد نیمه‌نرم است و برای <b>خاموت‌زنی و خم‌کاری</b> بهترین انتخاب محسوب می‌شود.</p><p><strong>میلگرد A3</strong> دارای آج جناقی (هفت‌وهشت) با تنش تسلیم ۴۰۰ مگاپاسکال است. سختی بالاتر آن باعث می‌شود برای <b>آرماتورهای طولی تیر، ستون و فونداسیون</b> ایده‌آل باشد، اما جوشکاری روی آن توصیه نمی‌شود.</p><p>نکته اجرایی زاگرس آهن: در نقشه‌های سازه‌ای کرمانشاه معمولاً سایزهای ۸ و ۱۰ به صورت A2 و سایزهای ۱۲ به بالا به صورت A3 اجرا می‌شوند.</p>`
+      },
+      {
+        id: 'a2', cat: 'محاسبات اشتال', read: '۳ دقیقه', title: 'راهنمای محاسبه وزن واقعی تیرآهن بر اساس جدول اشتال',
+        excerpt: 'فرمول ساده تشخیص تیرآهن سنگین ذوب‌آهن از نمونه‌های سبک متفرقه هنگام تخلیه بار.',
+        keywords: ['تیرآهن', 'وزن', 'اشتال', 'باسکول', 'سبک'],
+        body: `<p>وزن یک شاخه ۱۲ متری <b>تیرآهن ۱۴ استاندارد</b> طبق جدول اشتال حدود ۱۵۵ کیلوگرم و <b>تیرآهن ۱۸ استاندارد</b> حدود ۲۲۶ کیلوگرم است.</p><p>قبل از امضای بارنامه، حتماً قبض باسکول را با تعداد شاخه‌ها تقسیم کنید. اختلاف بیش از ۵ درصد نشان‌دهنده تیرآهن سبک یا متفرقه است که در باربری سقف تاثیر مستقیم دارد.</p>`
+      },
+      {
+        id: 'a3', cat: 'تحلیل بازار', read: '۵ دقیقه', title: 'استراتژی خرید آهن در زمان نوسانات بازار فولاد',
+        excerpt: 'چگونه با تقسیم خرید به چند پارت و بررسی روند ۳ ماهه و ۶ ماهه، ریسک سرمایه را کم کنیم؟',
+        keywords: ['نوسان', 'بازار', 'خرید', 'قیمت', 'روند'],
+        body: `<p>یکی از اشتباهات رایج سازندگان، خرید هیجانی کل تناژ در اوج نوسانات روزانه است. بررسی <b>روند ۳ ماهه و ۶ ماهه</b> در تابلوی قیمت زاگرس آهن کمک می‌کند نقاط حمایت قیمتی را بهتر تشخیص دهید.</p><p>توصیه عملی: اگر پروژه شما مرحله‌ای است، حداقل ۴۰ تا ۵۰ درصد نیاز فونداسیون و اسکلت را در دوره‌های آرام بازار فیکس کنید.</p>`
+      },
+      {
+        id: 'a4', cat: 'راهنمای حمل', read: '۳ دقیقه', title: 'انتخاب خودروی مناسب حمل: نیسان، خاور، تک یا تریلی؟',
+        excerpt: 'کدام خودرو برای سفارش شما به‌صرفه‌تر است و کرایه حمل به ازای هر کیلوگرم چطور کم می‌شود؟',
+        keywords: ['ماشین', 'خودرو', 'نیسان', 'خاور', 'تریلی', 'حمل', 'کرایه'],
+        body: `<p>برای بارهای سبک تا <b>۲ تن</b>، نیسان بهترین گزینه است. از ۲ تا <b>۴.۵ تن</b> خاور پیشنهاد می‌شود. برای پروژه‌های متوسط بین ۴.۵ تا <b>۱۰ تن</b> کامیون تک و بالای ۱۰ تن تا <b>۲۴ تن</b> تریلی کمترین هزینه حمل به ازای هر کیلو را دارد.</p>`
+      }
+    ];
+
+    let activeCat = 'all';
+    let activeTf = '7d';
+    let searchTerm = '';
+    let cart = [];
+
+    const fmt = (n) => new Intl.NumberFormat('fa-IR').format(Math.round(n));
+
+    function sectionIcon(cat) {
+      if (cat === 'rebar') return `<svg viewBox="0 0 24 24" class="w-5 h-5 text-zagros" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>`;
+      if (cat === 'beam') return `<svg viewBox="0 0 24 24" class="w-5 h-5 text-forge-900" fill="currentColor"><path d="M4 3h16v3.5h-6.2v11H20V21H4v-3.5h6.2v-11H4V3z"/></svg>`;
+      if (cat === 'profile') return `<svg viewBox="0 0 24 24" class="w-5 h-5 text-steel-700" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg>`;
+      return `<svg viewBox="0 0 24 24" class="w-5 h-5 text-amber-600" fill="currentColor"><path d="M4 3h5v13h12v5H4V3z"/></svg>`;
+    }
+
+    function sparkSVG(arr, up) {
+      const min = Math.min(...arr), max = Math.max(...arr);
+      const span = max - min || 1;
+      const pts = arr.map((v, i) => `${(i / (arr.length - 1)) * 78},${24 - ((v - min) / span) * 20}`).join(' ');
+      const color = up === true ? '#10B981' : up === false ? '#EF4444' : '#64748B';
+      return `<svg viewBox="0 0 80 28" class="w-20 h-7 shrink-0"><polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+    }
+
+    function getTruck(weight) {
+      if (weight <= 2000) return { name: 'نیسان (ظرفیت ۲ تن)', cap: 2000 };
+      if (weight <= 4500) return { name: 'خاور (ظرفیت ۴.۵ تن)', cap: 4500 };
+      if (weight <= 10000) return { name: 'کامیون تک (۱۰ تن)', cap: 10000 };
+      return { name: 'تریلی (۲۴ تن)', cap: 24000 };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.innerText = msg;
+      el.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => el.classList.add('translate-y-24', 'opacity-0'), 2400);
+    }
+
+    function renderDeals() {
+      document.getElementById('deals-grid').innerHTML = specialDeals.map(d => {
+        return `
+          <div class="bg-white/5 border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-forge-950 text-[11px] font-black">${d.off}</span>
+                <span class="text-[11px] text-rose-200 font-bold tabular-nums">${fmt(d.soldPct)}٪ فروش رفته</span>
+              </div>
+              <h3 class="text-base font-black text-white">${d.title}</h3>
+              <p class="text-xs text-slate-400 mt-1">${d.note}</p>
+              <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-4">
+                <div class="h-full bg-gradient-to-l from-amber-400 to-zagros-bright rounded-full" style="width:${d.soldPct}%"></div>
+              </div>
+            </div>
+            <div class="flex items-end justify-between mt-5 pt-4 border-t border-white/10">
+              <div>
+                <div class="text-[11px] text-slate-400 line-through tabular-nums">${fmt(d.oldPrice)} تومان</div>
+                <div class="text-lg font-black text-amber-300 tabular-nums">${fmt(d.newPrice)} <span class="text-[10px] font-normal text-slate-300">ت/ک‌گ</span></div>
+              </div>
+              <button onclick="goToOrder(${d.id}, 1)" class="px-3.5 py-2 rounded-xl bg-zagros-bright hover:bg-amber-400 hover:text-forge-950 text-white text-xs font-black transition-colors cursor-pointer">
+                ثبت سفارش
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBestSellers() {
+      const list = products.filter(p => p.bestSeller);
+      document.getElementById('bestsellers-grid').innerHTML = list.map(p => {
+        const t = p.trends['7d'];
+        return `
+          <div class="bg-white border border-steel-200 hover:border-zagros rounded-2xl p-4 shadow-sm transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center">${sectionIcon(p.cat)}</div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-black">${p.badge || 'پرفروش'}</span>
+              </div>
+              <h3 class="font-black text-forge-900 text-sm">${p.name}</h3>
+              <div class="text-[11px] text-steel-500 mt-0.5">${p.brand} • ${fmt(p.unitWeight)} ک‌گ</div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-steel-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black tabular-nums text-zagros">${fmt(p.priceKg)} ت/ک‌گ</div>
+                <div class="text-[10px] text-steel-500 tabular-nums">${fmt(p.unitWeight * p.priceKg)} ت/شاخه</div>
+              </div>
+              <button onclick="goToOrder(${p.id}, 1)" class="px-3 py-2 rounded-xl bg-forge-900 hover:bg-zagros text-white text-xs font-black transition-colors cursor-pointer">ثبت سفارش</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderArticles() {
+      document.getElementById('articles-grid').innerHTML = articles.map(a => `
+        <article onclick="openArticle('${a.id}')" class="bg-white border border-steel-200 hover:border-zagros rounded-2xl p-5 shadow-sm hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-bold mb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-zagros/10 text-zagros">${a.cat}</span>
+              <span class="text-steel-500">${a.read} مطالعه</span>
+            </div>
+            <h3 class="font-black text-forge-900 text-sm leading-6 mb-2">${a.title}</h3>
+            <p class="text-xs text-steel-500 leading-6">${a.excerpt}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-steel-100 text-xs font-black text-zagros flex items-center gap-1">
+            مطالعه مقاله <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openArticle(id) {
+      const a = articles.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('art-m-cat').innerText = `${a.cat} • زمان مطالعه: ${a.read}`;
+      document.getElementById('art-m-title').innerText = a.title;
+      document.getElementById('art-m-body').innerHTML = a.body;
+      const m = document.getElementById('article-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeArticle() {
+      const m = document.getElementById('article-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderTable() {
+      document.getElementById('th-trend-label').innerText = tfLabels[activeTf];
+      const tbody = document.getElementById('price-tbody');
+      const mobile = document.getElementById('price-mobile-cards');
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCat === 'all' || p.cat === activeCat;
+        const matchSearch = !searchTerm || p.name.includes(searchTerm) || p.brand.includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        const empty = `<div class="py-10 text-center text-steel-500 font-bold">مقطعی با این فیلتر پیدا نشد.</div>`;
+        tbody.innerHTML = `<tr><td colspan="7">${empty}</td></tr>`;
+        mobile.innerHTML = `<div class="bg-white border border-steel-200 rounded-2xl">${empty}</div>`;
+        return;
+      }
+
+      // Desktop rows
+      tbody.innerHTML = filtered.map(p => {
+        const branchPrice = p.unitWeight * p.priceKg;
+        const t = p.trends[activeTf];
+        const chCls = t.up === true ? 'text-emerald-700 bg-emerald-50' : t.up === false ? 'text-rose-700 bg-rose-50' : 'text-steel-500 bg-steel-100';
+        return `
+          <tr class="hover:bg-steel-50/80 transition-colors">
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-steel-100 border border-steel-200 flex items-center justify-center shrink-0">${sectionIcon(p.cat)}</div>
+                <div>
+                  <div class="font-black text-forge-900">${p.name}</div>
+                  <div class="text-[11px] text-steel-500">استاندارد ملی ایران</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-3 text-xs font-bold text-steel-700">${p.brand}</td>
+            <td class="py-4 px-3 tabular-nums text-xs font-bold text-steel-700">${fmt(p.unitWeight)} ک‌گ</td>
+            <td class="py-4 px-3">
+              <div class="flex items-center gap-2">
+                ${sparkSVG(t.arr, t.up)}
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-bold tabular-nums ${chCls}" dir="ltr">${t.ch}</span>
+              </div>
+            </td>
+            <td class="py-4 px-3 tabular-nums font-bold text-forge-900">${fmt(p.priceKg)}</td>
+            <td class="py-4 px-3 tabular-nums font-black text-zagros">${fmt(branchPrice)}</td>
+            <td class="py-4 px-5 text-left">
+              <button onclick="goToOrder(${p.id}, 1)" class="px-3.5 py-2 rounded-xl bg-forge-900 hover:bg-zagros text-white text-xs font-bold transition-colors cursor-pointer">ثبت سفارش</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile stacked cards (ZERO horizontal scroll!)
+      mobile.innerHTML = filtered.map(p => {
+        const branchPrice = p.unitWeight * p.priceKg;
+        const t = p.trends[activeTf];
+        const chCls = t.up === true ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : t.up === false ? 'text-rose-700 bg-rose-50 border-rose-200' : 'text-steel-600 bg-steel-100 border-steel-200';
+        return `
+          <div class="bg-white border border-steel-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-steel-100 border border-steel-200 flex items-center justify-center shrink-0">${sectionIcon(p.cat)}</div>
+                <div>
+                  <div class="font-black text-forge-900 text-sm">${p.name}</div>
+                  <div class="text-[11px] text-steel-500 mt-0.5">${p.brand} • وزن شاخه: ${fmt(p.unitWeight)} ک‌گ</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg border text-[11px] font-black tabular-nums shrink-0 ${chCls}" dir="ltr">${t.ch}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 my-3 py-2.5 px-3 rounded-xl bg-steel-50 border border-steel-100">
+              <div class="text-[11px] text-steel-500 font-bold">${tfLabels[activeTf]}</div>
+              ${sparkSVG(t.arr, t.up)}
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-steel-500">کیلو: <b class="text-forge-900 tabular-nums">${fmt(p.priceKg)} ت</b></div>
+                <div class="text-sm font-black text-zagros tabular-nums mt-0.5">شاخه: ${fmt(branchPrice)} ت</div>
+              </div>
+              <button onclick="goToOrder(${p.id}, 1)" class="px-4 py-2.5 rounded-xl bg-forge-900 active:bg-zagros text-white text-xs font-black cursor-pointer">ثبت سفارش</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Timeframe switcher
+    document.querySelectorAll('#tf-tabs .tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tf-tabs .tf-btn').forEach(b => {
+          b.className = 'tf-btn px-3 py-1.5 rounded-lg text-xs font-bold text-steel-500 hover:text-forge-900 cursor-pointer shrink-0 transition-all';
+        });
+        btn.className = 'tf-btn px-3 py-1.5 rounded-lg text-xs font-black bg-forge-900 text-white cursor-pointer shrink-0 transition-all shadow-sm';
+        activeTf = btn.dataset.tf;
+        renderTable();
+      });
+    });
+
+    // Category buttons
+    document.querySelectorAll('#cat-grid .cat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#cat-grid .cat-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        activeCat = card.dataset.cat;
+        renderTable();
+        document.getElementById('prices').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    function handleSearch(val) {
+      searchTerm = val.trim();
+      renderTable();
+    }
+
+    // Countdown Timer
+    let secs = 4 * 3600 + 32 * 60 + 19;
+    setInterval(() => {
+      if (secs > 0) secs--;
+      const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      document.getElementById('deal-h').innerText = h;
+      document.getElementById('deal-m').innerText = m;
+      document.getElementById('deal-s').innerText = s;
+    }, 1000);
+
+    // Calculator
+    function initCalc() {
+      const sel = document.getElementById('calc-select');
+      sel.innerHTML = products.map(p => `<option value="${p.id}">${p.name} — ${p.brand}</option>`).join('');
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const id = Number(document.getElementById('calc-select').value);
+      const qty = Number(document.getElementById('calc-range').value);
+      const p = products.find(x => x.id === id);
+      const w = p.unitWeight * qty;
+      const price = w * p.priceKg;
+      const truck = getTruck(w);
+      const pct = Math.min(100, Math.round((w / truck.cap) * 100));
+
+      document.getElementById('calc-qty-badge').innerText = `${fmt(qty)} شاخه`;
+      document.getElementById('truck-name').innerText = truck.name;
+      document.getElementById('truck-pct-pill').innerText = `${fmt(pct)}٪ ظرفیت`;
+      document.getElementById('calc-weight-out').innerHTML = `${fmt(w)} <span class="text-xs text-slate-400 font-normal">ک‌گ</span>`;
+      document.getElementById('calc-price-out').innerHTML = `${fmt(price)} <span class="text-[11px] text-slate-400 font-normal">ت</span>`;
+
+      const cargoWidth = Math.max(18, Math.round((pct / 100) * 230));
+      const cargoRect = document.getElementById('truck-cargo');
+      cargoRect.setAttribute('width', cargoWidth);
+      cargoRect.setAttribute('fill', pct > 85 ? '#F59E0B' : '#E11D48');
+    }
+
+    function addCalcToCart() {
+      goToOrder(Number(document.getElementById('calc-select').value), Number(document.getElementById('calc-range').value));
+    }
+
+    // Direct Order Form (No Cart)
+    let orderItems = [{ id: 1, qty: 10, unit: 'شاخه' }];
+
+    function renderOrderRows() {
+      const container = document.getElementById('order-items-container');
+      if (!container) return;
+      container.innerHTML = orderItems.map((item, idx) => `
+        <div class="bg-white border border-steel-200 rounded-2xl p-3 shadow-xs space-y-2.5 transition-all">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-forge-900 text-white text-[10px] font-black flex items-center justify-center shrink-0 tabular-nums">${fmt(idx + 1)}</span>
+            <select onchange="updateOrderRow(${idx}, 'id', Number(this.value))" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-steel-50 border border-steel-200 text-xs sm:text-sm font-bold text-forge-900 focus:outline-none focus:border-zagros">
+              ${products.map(p => `<option value="${p.id}" ${p.id === item.id ? 'selected' : ''}>${p.name} (${p.brand})</option>`).join('')}
+            </select>
+            <button type="button" onclick="removeOrderRow(${idx})" title="حذف ردیف" class="w-9 h-9 rounded-xl bg-rose-50/70 text-rose-500 hover:bg-rose-600 hover:text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors text-xs font-black">
+              ✕
+            </button>
+          </div>
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <div class="col-span-7 flex items-center rounded-xl bg-steel-50 border border-steel-200 overflow-hidden">
+              <button type="button" onclick="stepOrderQty(${idx}, 1)" class="w-10 h-10 bg-white hover:bg-zagros hover:text-white text-forge-900 font-black text-base transition-colors cursor-pointer shrink-0">+</button>
+              <input type="number" min="1" inputmode="numeric" value="${item.qty}" oninput="updateOrderRow(${idx}, 'qty', Math.max(1, Number(this.value) || 1))" class="w-full h-10 bg-transparent text-center text-sm font-black tabular-nums focus:outline-none" />
+              <button type="button" onclick="stepOrderQty(${idx}, -1)" class="w-10 h-10 bg-white hover:bg-zagros hover:text-white text-forge-900 font-black text-base transition-colors cursor-pointer shrink-0">−</button>
+            </div>
+            <div class="col-span-5">
+              <select onchange="updateOrderRow(${idx}, 'unit', this.value)" class="w-full h-10 px-3 rounded-xl bg-steel-50 border border-steel-200 text-xs sm:text-sm font-bold text-forge-900 focus:outline-none focus:border-zagros">
+                <option value="شاخه" ${item.unit === 'شاخه' ? 'selected' : ''}>شاخه</option>
+                <option value="کیلوگرم" ${item.unit === 'کیلوگرم' ? 'selected' : ''}>کیلوگرم</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      updateOrderSummary();
+    }
+
+    function stepOrderQty(idx, delta) {
+      if (!orderItems[idx]) return;
+      const next = Math.max(1, (Number(orderItems[idx].qty) || 1) + delta);
+      orderItems[idx].qty = next;
+      renderOrderRows();
+    }
+
+    function updateOrderRow(idx, field, val) {
+      if (!orderItems[idx]) return;
+      orderItems[idx][field] = val;
+      updateOrderSummary();
+    }
+
+    function addOrderRow(productId = null, qty = 1) {
+      orderItems.push({ id: productId || products[0].id, qty, unit: 'شاخه' });
+      renderOrderRows();
+    }
+
+    function removeOrderRow(idx) {
+      if (orderItems.length <= 1) return showToast('حداقل یک محصول باید در لیست سفارش باشد.');
+      orderItems.splice(idx, 1);
+      renderOrderRows();
+    }
+
+    function updateOrderSummary() {
+      const bar = document.getElementById('order-summary-bar');
+      if (!bar) return;
+      let tw = 0, tp = 0;
+      orderItems.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return;
+        const w = item.unit === 'کیلوگرم' ? item.qty : p.unitWeight * item.qty;
+        tw += w;
+        tp += w * p.priceKg;
+      });
+      bar.innerHTML = `
+        <div class="rounded-2xl bg-white border border-steel-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-steel-500 font-bold">وزن تقریبی / خودرو</span>
+          <span class="text-xs font-black text-forge-900 tabular-nums">${fmt(Math.round(tw))} ک‌گ • ${getTruck(tw).name}</span>
+        </div>
+        <div class="rounded-2xl bg-zagros/5 border border-zagros/20 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-zagros/80 font-bold">برآورد اولیه (غیرنهایی)</span>
+          <span class="text-xs sm:text-sm font-black text-zagros tabular-nums">${fmt(Math.round(tp))} تومان</span>
+        </div>
+      `;
+    }
+
+    function goToOrder(id, qty = 1) {
+      const existing = orderItems.find(i => i.id === id && i.unit === 'شاخه');
+      if (existing) {
+        existing.qty += qty;
+      } else if (orderItems.length === 1 && orderItems[0].id === 1 && orderItems[0].qty === 10) {
+        orderItems[0] = { id, qty, unit: 'شاخه' };
+      } else {
+        orderItems.push({ id, qty, unit: 'شاخه' });
+      }
+      renderOrderRows();
+      const p = products.find(x => x.id === id);
+      showToast(`${p.name} به فرم ثبت سفارش اضافه شد`);
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Invoice (reads directly from orderItems)
+    function openInvoiceModal() {
+      const box = document.getElementById('invoice-content');
+      if (!orderItems.length) {
+        box.innerHTML = `<div class="py-8 text-center text-steel-500 font-bold">برای صدور پیش‌فاکتور، حداقل یک محصول در فرم ثبت سفارش انتخاب کنید.</div>`;
+      } else {
+        let tw = 0, tp = 0;
+        const rows = orderItems.map(item => {
+          const p = products.find(x => x.id === item.id);
+          const w = item.unit === 'کیلوگرم' ? item.qty : p.unitWeight * item.qty;
+          const price = w * p.priceKg;
+          tw += w; tp += price;
+          return `<tr class="border-b border-steel-100">
+            <td class="py-2.5 font-bold">${p.name}</td>
+            <td class="py-2.5 text-center tabular-nums">${fmt(item.qty)} ${item.unit}</td>
+            <td class="py-2.5 text-center tabular-nums">${fmt(Math.round(w))} ک‌گ</td>
+            <td class="py-2.5 text-left tabular-nums font-black">${fmt(Math.round(price))}</td>
+          </tr>`;
+        }).join('');
+        box.innerHTML = `
+          <table class="w-full text-right border-collapse">
+            <thead><tr class="border-b border-steel-200 text-xs text-steel-500">
+              <th class="py-2">شرح کالا</th><th class="py-2 text-center">مقدار</th><th class="py-2 text-center">وزن کل</th><th class="py-2 text-left">مبلغ (تومان)</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="mt-4 pt-4 border-t border-steel-200 flex flex-wrap justify-between gap-2 items-center text-sm font-black">
+            <span>وزن کل: ${fmt(Math.round(tw))} ک‌گ (${getTruck(tw).name})</span>
+            <span class="text-zagros text-lg tabular-nums">${fmt(Math.round(tp))} تومان</span>
+          </div>
+        `;
+      }
+      const m = document.getElementById('invoice-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeInvoiceModal() {
+      const m = document.getElementById('invoice-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyInvoiceText() {
+      if (!orderItems.length) return showToast('لیست سفارش خالی است.');
+      let tw = 0, tp = 0;
+      const lines = orderItems.map(i => {
+        const p = products.find(x => x.id === i.id);
+        const w = i.unit === 'کیلوگرم' ? i.qty : p.unitWeight * i.qty;
+        const price = w * p.priceKg;
+        tw += w; tp += price;
+        return `• ${i.qty} ${i.unit} ${p.name} | وزن: ${fmt(Math.round(w))} ک‌گ | ${fmt(Math.round(price))} تومان`;
+      });
+      const addr = document.getElementById('order-address')?.value || 'تعیین نشده';
+      navigator.clipboard?.writeText(`پیش‌فاکتور زاگرس آهن:\n${lines.join('\n')}\n---\nمحل تخلیه: ${addr}\nوزن کل: ${fmt(Math.round(tw))} ک‌گ (${getTruck(tw).name})\nجمع کل: ${fmt(Math.round(tp))} تومان`);
+      showToast('متن پیش‌فاکتور برای واتساپ کپی شد!');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('order-name').value.trim();
+      showToast(`${name} عزیز، درخواست شما ثبت شد! کارشناسان فروش پس از تایید قیمت روز، پیش‌فاکتور را برایتان ارسال می‌کنند.`);
+      e.target.reset();
+      orderItems = [{ id: 1, qty: 10, unit: 'شاخه' }];
+      renderOrderRows();
+    }
+
+    // RAG CHATBOT ENGINE (Retrieves from live products + engineering articles)
+    function toggleRagChat(open) {
+      const p = document.getElementById('rag-panel');
+      if (open) {
+        p.classList.remove('hidden');
+        p.classList.add('flex');
+        if (!document.getElementById('rag-messages').children.length) {
+          addRagBubble('bot', 'سلام! من دستیار هوشمند RAG زاگرس آهن هستم. به تابلوی قیمت زنده، جدول وزن اشتال و مقالات فنی متصلم. چطور کمکتون کنم؟', ['پایگاه دانش زاگرس آهن']);
+        }
+      } else {
+        p.classList.add('hidden');
+        p.classList.remove('flex');
+      }
+    }
+
+    function addRagBubble(role, text, sources = []) {
+      const box = document.getElementById('rag-messages');
+      const div = document.createElement('div');
+      div.className = role === 'user' ? 'flex justify-start' : 'flex justify-end';
+      const srcHtml = sources.length
+        ? `<div class="mt-2 pt-2 border-t border-steel-100 flex flex-wrap gap-1">${sources.map(s => `<span class="px-2 py-0.5 rounded bg-zagros/10 text-zagros text-[10px] font-bold">📎 ${s}</span>`).join('')}</div>`
+        : '';
+      div.innerHTML = role === 'user'
+        ? `<div class="max-w-[85%] bg-forge-900 text-white px-3.5 py-2.5 rounded-2xl rounded-br-sm text-xs leading-6">${text}</div>`
+        : `<div class="max-w-[90%] bg-white border border-steel-200 text-forge-900 px-3.5 py-2.5 rounded-2xl rounded-bl-sm text-xs leading-6 shadow-xs">${text}${srcHtml}</div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleRagSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('rag-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askRag(q);
+    }
+
+    function askRag(q) {
+      addRagBubble('user', q);
+      const low = q.toLowerCase();
+      setTimeout(() => {
+        // 1. Deals intent
+        if (low.includes('پیشنهاد') || low.includes('تخفیف') || low.includes('ویژه')) {
+          const list = specialDeals.map(d => `• <b>${d.title}</b> (${d.off}): ${fmt(d.newPrice)} ت/ک‌گ`).join('<br>');
+          return addRagBubble('bot', `پیشنهادهای ویژه امروز انبار زاگرس آهن:<br>${list}`, ['بخش پیشنهاد ویژه']);
+        }
+        // 2. Article RAG match
+        const matchedArt = articles.find(a => a.keywords.some(k => low.includes(k)));
+        // 3. Product match + truck calc
+        const qtyMatch = q.match(/(\d+|۱|۲|۳|۴|۵|۶|۷|۸|۹|۰)+/);
+        const persianToEn = s => s.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+        const qty = qtyMatch ? Number(persianToEn(qtyMatch[0])) : null;
+        const matchedProd = products.find(p =>
+          (low.includes('۱۴') || low.includes('14')) && p.name.includes('۱۴') && (low.includes('تیرآهن') ? p.cat === 'beam' : p.cat === 'rebar') ||
+          (low.includes('۱۶') || low.includes('16')) && p.name.includes('۱۶') ||
+          (low.includes('۱۲') || low.includes('12')) && p.name.includes('۱۲') ||
+          (low.includes('۱۰') || low.includes('10')) && p.name.includes('۱۰') ||
+          (low.includes('۱۸') || low.includes('18')) && p.name.includes('۱۸') ||
+          low.includes('پروفیل') && p.cat === 'profile' ||
+          low.includes('نبشی') && p.cat === 'angle'
+        );
+
+        if (matchedProd && (low.includes('ماشین') || low.includes('خودرو') || low.includes('حمل') || low.includes('نیسان') || low.includes('خاور') || (qty && qty > 1))) {
+          const count = qty && qty !== 14 && qty !== 16 && qty !== 18 && qty !== 12 && qty !== 10 ? qty : 60;
+          const w = matchedProd.unitWeight * count;
+          const t = getTruck(w);
+          return addRagBubble('bot', `برای <b>${fmt(count)} شاخه ${matchedProd.name}</b>:<br>• وزن کل: <b>${fmt(w)} کیلوگرم</b><br>• خودروی پیشنهادی: <b>${t.name}</b><br>• مبلغ تقریبی: <b>${fmt(w * matchedProd.priceKg)} تومان</b>`, ['جدول قیمت زنده', 'محاسبه‌گر اشتال']);
+        }
+        if (matchedProd) {
+          const tr = matchedProd.trends[activeTf];
+          return addRagBubble('bot', `قیمت زنده <b>${matchedProd.name} (${matchedProd.brand})</b>:<br>• هر کیلو: <b>${fmt(matchedProd.priceKg)} تومان</b><br>• هر شاخه (${fmt(matchedProd.unitWeight)} ک‌گ): <b>${fmt(matchedProd.unitWeight * matchedProd.priceKg)} تومان</b><br>• ${tfLabels[activeTf]}: <b dir="ltr">${tr.ch}</b>`, ['تابلوی قیمت زنده']);
+        }
+        if (matchedArt) {
+          return addRagBubble('bot', `<b>${matchedArt.title}</b><br>${matchedArt.excerpt}<br><button onclick="toggleRagChat(false); openArticle('${matchedArt.id}')" class="mt-2 text-zagros font-black underline cursor-pointer">مطالعه کامل مقاله ←</button>`, [`مقاله: ${matchedArt.cat}`]);
+        }
+        addRagBubble('bot', 'سوال خوبی بود! می‌تونید درباره <b>قیمت روز میلگرد و تیرآهن</b>، <b>تفاوت A2 و A3</b>، <b>پیشنهادهای ویژه</b> یا <b>انتخاب خودروی حمل</b> بپرسید.', ['راهنمای زاگرس آهن']);
+      }, 320);
+    }
+
+    // Boot
+    renderDeals();
+    renderBestSellers();
+    renderArticles();
+    renderTable();
+    initCalc();
+    renderOrderRows();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

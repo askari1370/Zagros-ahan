@@ -5302,6 +5302,7 @@
               </div>
               <h3 class="text-base font-black text-white">${d.title}</h3>
               <p class="text-xs text-slate-400 mt-1">${d.note}</p>
+              ${d.expireAt ? `<div class="inline-flex items-center gap-1 mt-2 text-[11px] font-bold text-amber-300 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded-md tabular-nums">⏰ اعتبار تا: ${new Date(d.expireAt).toLocaleString('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>` : ''}
               <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-4">
                 <div class="h-full bg-gradient-to-l from-amber-400 to-zagros-bright rounded-full" style="width:${d.soldPct}%"></div>
               </div>
@@ -5499,11 +5500,25 @@
 
     // Countdown Timer
     let secs = 4 * 3600 + 32 * 60 + 19;
+    function getNextDealExpiryMs() {
+      const now = Date.now();
+      const future = specialDeals
+        .map(d => d.expireAt ? new Date(d.expireAt).getTime() : NaN)
+        .filter(t => !Number.isNaN(t) && t > now);
+      return future.length ? Math.min(...future) : null;
+    }
     setInterval(() => {
-      if (secs > 0) secs--;
-      const h = String(Math.floor(secs / 3600)).padStart(2, '0');
-      const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
-      const s = String(secs % 60).padStart(2, '0');
+      const nextExp = getNextDealExpiryMs();
+      let remain = secs;
+      if (nextExp) {
+        remain = Math.max(0, Math.floor((nextExp - Date.now()) / 1000));
+      } else if (secs > 0) {
+        secs--;
+        remain = secs;
+      }
+      const h = String(Math.floor(remain / 3600)).padStart(2, '0');
+      const m = String(Math.floor((remain % 3600) / 60)).padStart(2, '0');
+      const s = String(remain % 60).padStart(2, '0');
       document.getElementById('deal-h').innerText = h;
       document.getElementById('deal-m').innerText = m;
       document.getElementById('deal-s').innerText = s;

@@ -235,6 +235,7 @@ a{color:var(--amber);text-decoration:none}
       </div>
       <div class="form-group"><label>متن تخفیف</label><input id="dm-off" placeholder="مثلاً ۴٪ تخفیف"></div>
       <div class="form-group"><label>توضیح کوتاه</label><input id="dm-note" placeholder="مثلاً تحویل فوری از انبار کرمانشاه"></div>
+      <div class="form-group"><label>تاریخ و ساعت پایان (اختیاری)</label><input id="dm-expire" type="datetime-local" dir="ltr"></div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-emerald btn-sm" style="flex:1" onclick="saveDealForm()">💾 ذخیره پیشنهاد</button>
         <button class="btn btn-outline btn-sm" onclick="resetDealForm()">پاک کردن</button>
@@ -414,9 +415,10 @@ function renderDealsManageList(){
   if(!el)return;
   if(!specialDeals.length){el.innerHTML='<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:8px">هیچ پیشنهادی ثبت نشده است.</div>';return;}
   el.innerHTML=specialDeals.map(function(d,i){
+    var expTxt=d.expireAt?(' | ⏰ تا '+new Date(d.expireAt).toLocaleString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})):'';
     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;margin-bottom:6px">'
-      +'<div style="font-size:12px;line-height:1.6"><strong>'+d.title+'</strong><br><span style="color:var(--text-dim)">'+d.off+' | '+Number(d.oldPrice).toLocaleString('fa-IR')+' ← '+Number(d.newPrice).toLocaleString('fa-IR')+' ت | فروش: '+d.soldPct+'٪</span></div>'
-      +'<div style="display:flex;gap:4px;shrink:0"><button class="btn btn-outline btn-sm" onclick="editDeal('+i+')">✏️</button><button class="btn btn-outline btn-sm" onclick="deleteDeal('+i+')">🗑️</button></div>'
+      +'<div style="font-size:12px;line-height:1.6"><strong>'+d.title+'</strong><br><span style="color:var(--text-dim)">'+d.off+' | '+Number(d.oldPrice).toLocaleString('fa-IR')+' ← '+Number(d.newPrice).toLocaleString('fa-IR')+' ت | فروش: '+d.soldPct+'٪'+expTxt+'</span></div>'
+      +'<div style="display:flex;gap:4px;flex-shrink:0"><button class="btn btn-outline btn-sm" onclick="editDeal('+i+')">✏️</button><button class="btn btn-outline btn-sm" onclick="deleteDeal('+i+')">🗑️</button></div>'
       +'</div>';
   }).join('');
 }
@@ -430,6 +432,7 @@ function resetDealForm(){
   document.getElementById('dm-new').value='';
   document.getElementById('dm-off').value='';
   document.getElementById('dm-note').value='';
+  document.getElementById('dm-expire').value='';
 }
 function editDeal(i){
   var d=specialDeals[i];if(!d)return;
@@ -442,6 +445,7 @@ function editDeal(i){
   document.getElementById('dm-new').value=d.newPrice||0;
   document.getElementById('dm-off').value=d.off||'';
   document.getElementById('dm-note').value=d.note||'';
+  document.getElementById('dm-expire').value=d.expireAt||'';
 }
 function saveDealForm(){
   var title=document.getElementById('dm-title').value.trim();
@@ -453,7 +457,8 @@ function saveDealForm(){
     oldPrice:Number(document.getElementById('dm-old').value)||0,
     newPrice:Number(document.getElementById('dm-new').value)||0,
     soldPct:Math.max(0,Math.min(100,Number(document.getElementById('dm-sold').value)||0)),
-    note:document.getElementById('dm-note').value.trim()
+    note:document.getElementById('dm-note').value.trim(),
+    expireAt:document.getElementById('dm-expire').value.trim()
   };
   var idx=Number(document.getElementById('dm-idx').value);
   if(idx>=0&&idx<specialDeals.length){specialDeals[idx]=item;}else{specialDeals.push(item);}
